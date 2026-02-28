@@ -30,7 +30,7 @@ if(time() >= $end_time){
 
 /* ================= FETCH DATA ================= */
 
-$result = $conn->query("SELECT * FROM challenges");
+$result = $conn->query("SELECT * FROM challenges ORDER BY points ASC");
 
 $team_score = $conn->query("SELECT score FROM teams WHERE id=$team_id")
                    ->fetch_assoc()['score'];
@@ -40,7 +40,7 @@ $team_score = $conn->query("SELECT score FROM teams WHERE id=$team_id")
 <html>
 <head>
     <title>Bug Hunter Arena</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/bughunter/style.css">
 </head>
 <body>
 
@@ -49,29 +49,30 @@ $team_score = $conn->query("SELECT score FROM teams WHERE id=$team_id")
     <!-- HEADER -->
     <div style="text-align:center; margin-bottom:40px;">
 
-    <h2 style="margin:0;">
-        <?php echo $_SESSION['team_name']; ?>
-    </h2>
+        <h2 style="margin:0;">
+            <?php echo $_SESSION['team_name']; ?>
+        </h2>
 
-    <p style="margin:5px 0 15px 0; color:#38bdf8; font-size:18px;">
-        Score: <?php echo $team_score; ?>
-    </p>
+        <p style="margin:5px 0 15px 0; color:#38bdf8; font-size:18px;">
+            Score: <?php echo $team_score; ?>
+        </p>
 
-    <div>
-        ⏱ <span id="timer"></span>
-        &nbsp;&nbsp; | &nbsp;&nbsp;
-        <a href="leaderboard.php">Leaderboard</a>
-        &nbsp; | &nbsp;
-        <a href="logout.php">Logout</a>
+        <div>
+            ⏱ <span id="timer"></span>
+            &nbsp;&nbsp; | &nbsp;&nbsp;
+            <a href="leaderboard.php">Leaderboard</a>
+            &nbsp; | &nbsp;
+            <a href="logout.php">Logout</a>
+        </div>
+
     </div>
 
-</div>
     <!-- CHALLENGES GRID -->
     <div class="challenge-grid">
 
     <?php while($row = $result->fetch_assoc()) { 
 
-        $solved = $conn->query("SELECT * FROM submissions 
+        $solved = $conn->query("SELECT id FROM submissions 
                                 WHERE team_id=$team_id 
                                 AND challenge_id=".$row['id']);
 
@@ -81,7 +82,8 @@ $team_score = $conn->query("SELECT score FROM teams WHERE id=$team_id")
                             ->fetch_assoc()['total'];
 
         $is_locked = false;
-        if($row['category'] == 'Advanced' && $team_score < 300){
+
+        if($row['category'] == 'Advanced' && $team_score < 500){
             $is_locked = true;
         }
     ?>
@@ -104,7 +106,7 @@ $team_score = $conn->query("SELECT score FROM teams WHERE id=$team_id")
                 <div class="solved-badge">✔ Solved</div>
 
             <?php } elseif($is_locked) { ?>
-                <div class="locked">🔒 Unlock at 300 points</div>
+                <div class="locked">🔒 Unlock at 500 points</div>
 
             <?php } else { ?>
                 <a href="challenge.php?id=<?php echo $row['id']; ?>" class="play-btn">
@@ -112,9 +114,9 @@ $team_score = $conn->query("SELECT score FROM teams WHERE id=$team_id")
                 </a>
             <?php } ?>
 
-        </div>
+           </div>
 
-    <?php } ?>
+             <?php } ?>
 
     </div>
 

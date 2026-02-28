@@ -22,9 +22,9 @@ a:hover {
     position: fixed;
     width: 100%;
     height: 100%;
-    background-image: 
-        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
     background-size: 40px 40px;
     z-index: 0;
     pointer-events: none;
@@ -71,8 +71,13 @@ a:hover {
 }
 
 @keyframes borderFlow {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 200% 50%; }
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 200% 50%;
+    }
 }
 
 .auth-card h1 {
@@ -148,8 +153,15 @@ button:hover,
 
 /* Animations */
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .cursor {
@@ -159,8 +171,17 @@ button:hover,
 }
 
 @keyframes blink {
-    0%, 50%, 100% { opacity: 1; }
-    25%, 75% { opacity: 0; }
+
+    0%,
+    50%,
+    100% {
+        opacity: 1;
+    }
+
+    25%,
+    75% {
+        opacity: 0;
+    }
 }
 
 /* ================= DASHBOARD ================= */
@@ -198,7 +219,7 @@ button:hover,
 
 .challenge-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
 .challenge-card h3 {
@@ -246,10 +267,21 @@ button:hover,
     font-weight: bold;
 }
 
-.easy { background: #16a34a; }
-.easy-medium { background: #ca8a04; }
-.medium { background: #2563eb; }
-.advanced { background: #7c3aed; }
+.easy {
+    background: #16a34a;
+}
+
+.easy-medium {
+    background: #ca8a04;
+}
+
+.medium {
+    background: #2563eb;
+}
+
+.advanced {
+    background: #7c3aed;
+}
 
 /* ================= STATUS ================= */
 
@@ -267,4 +299,615 @@ button:hover,
     border-radius: 6px;
     text-align: center;
     color: #e2e8f0;
+}
+
+/* ================= CHALLENGE PAGE ================= */
+
+.challenge-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #0f172a 0%, #0b1220 70%);
+    padding: 40px 20px;
+}
+
+.challenge-page-card {
+    width: 750px;
+    max-width: 95%;
+    background: #111827;
+    padding: 60px 50px;
+    border-radius: 20px;
+    box-shadow: 0 0 80px rgba(56, 189, 248, 0.1);
+    border: 1px solid #1f2937;
+    animation: fadeIn 0.6s ease-in-out;
+    text-align: center;
+    position: relative;
+}
+
+.challenge-header {
+    margin-bottom: 15px;
+}
+
+.challenge-title {
+    font-size: 34px;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #38bdf8, #22d3ee);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.challenge-meta {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.meta-pill {
+    background: #1e293b;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    border: 1px solid #334155;
+}
+
+.meta-pill.difficulty {
+    background: #14532d;
+    border: 1px solid #166534;
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #334155, transparent);
+    margin: 25px 0;
+}
+
+.challenge-description {
+    color: #94a3b8;
+    margin-bottom: 30px;
+    font-size: 17px;
+}
+
+/* subtle animated glow background */
+.challenge-page-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #2563eb, #38bdf8, #2563eb);
+    background-size: 200% 200%;
+    animation: borderFlow 8s linear infinite;
+    opacity: 0.08;
+    z-index: -1;
+}
+
+.challenge-terminal {
+    background: #0f172a;
+    padding: 40px;
+    border-radius: 14px;
+    font-family: monospace;
+    color: #e2e8f0;
+    border: 1px solid #1e293b;
+    margin: 35px 0;
+    min-height: 220px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    font-size: 16px;
+
+    box-shadow: inset 0 0 40px rgba(56, 189, 248, 0.05);
+}
+
+.challenge-terminal {
+    animation: pulseGlow 4s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        box-shadow: inset 0 0 40px rgba(56, 189, 248, 0.05);
+    }
+
+    50% {
+        box-shadow: inset 0 0 60px rgba(56, 189, 248, 0.15);
+    }
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    top: -20%;
+    left: -20%;
+    width: 140%;
+    height: 140%;
+    background: radial-gradient(circle at center, rgba(56, 189, 248, 0.03), transparent 70%);
+    z-index: -2;
+}
+
+.flag-form button:active {
+    transform: scale(0.95);
+}
+
+.challenge-page-card h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.challenge-page-card h2 {
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+.admin-panel {
+    background: #0f172a;
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid #1e293b;
+    box-shadow: inset 0 0 50px rgba(56, 189, 248, 0.05);
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.panel-header {
+    font-weight: 600;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #38bdf8;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+}
+
+.panel-body {
+    text-align: center;
+}
+
+.terminal-line {
+    font-family: monospace;
+    margin-bottom: 6px;
+}
+
+.faded {
+    color: #64748b;
+}
+
+.admin-input-group {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.admin-input-group input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: white;
+    width: 250px;
+}
+
+.admin-input-group button {
+    padding: 10px 18px;
+}
+
+.admin-result {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.admin-panel {
+    background: #0f172a;
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid #1e293b;
+    box-shadow: 0 0 60px rgba(56, 189, 248, 0.05);
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.panel-header {
+    font-weight: 600;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #38bdf8;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: blink 1.2s infinite;
+}
+
+.terminal-window {
+    background: #0b1220;
+    border: 1px solid #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    font-family: monospace;
+    font-size: 14px;
+    min-height: 120px;
+    margin-bottom: 25px;
+}
+
+.terminal-line {
+    margin-bottom: 6px;
+    opacity: 0;
+    animation: fadeInLine 0.6s forwards;
+}
+
+.success-line {
+    color: #22c55e;
+}
+
+.error-line {
+    color: #ef4444;
+}
+
+.admin-input-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.admin-input-group input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: white;
+    width: 250px;
+}
+
+.admin-input-group button {
+    padding: 10px 16px;
+}
+
+.admin-result {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.access-granted {
+    color: #22c55e;
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.recovered-key {
+    color: #38bdf8;
+    font-weight: 600;
+}
+
+.access-denied {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+@keyframes fadeInLine {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.2;
+    }
+}
+
+/* ===================== BREACH UI REDESIGN ===================== */
+
+.breach-container {
+    margin-top: 40px;
+    padding: 60px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #0b1220, #0f172a);
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    box-shadow:
+        0 0 100px rgba(56, 189, 248, 0.08),
+        inset 0 0 60px rgba(56, 189, 248, 0.04);
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+}
+
+/* HEADER */
+
+.breach-header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.breach-header h2 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: #38bdf8;
+}
+
+.breach-version {
+    font-size: 12px;
+    color: #64748b;
+    letter-spacing: 2px;
+}
+
+.breach-indicator {
+    width: 14px;
+    height: 14px;
+    background: #ef4444;
+    border-radius: 50%;
+    margin: 0 auto 15px auto;
+    animation: pulse 1.4s infinite;
+}
+
+.breach-indicator.granted {
+    background: #22c55e;
+    animation: none;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* TERMINAL */
+
+.breach-terminal {
+    background: #050a14;
+    padding: 35px;
+    border-radius: 16px;
+    font-family: monospace;
+    font-size: 14px;
+    margin-bottom: 50px;
+    border: 1px solid #1e293b;
+    box-shadow: inset 0 0 40px rgba(56, 189, 248, 0.08);
+}
+
+.terminal-line {
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: fadeInLine 0.6s forwards;
+}
+
+@keyframes fadeInLine {
+    from {
+        opacity: 0;
+        transform: translateX(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.success-line {
+    color: #22c55e;
+}
+
+.error-line {
+    color: #ef4444;
+}
+
+.faded {
+    color: #64748b;
+}
+
+/* DIVIDER */
+
+.breach-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #334155, transparent);
+    margin: 40px 0;
+}
+
+/* INPUT AREA */
+
+.breach-input-area {
+    text-align: center;
+}
+
+.breach-input-area label {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #94a3b8;
+}
+
+.breach-input-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.breach-input-group input {
+    padding: 14px;
+    width: 280px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    background: #111827;
+    color: white;
+    transition: 0.3s ease;
+}
+
+.breach-input-group input:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+.breach-input-group button {
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.breach-input-group button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+}
+
+/* RESULT */
+
+.breach-result {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.access-granted {
+    color: #22c55e;
+    font-size: 22px;
+    margin-bottom: 10px;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.access-denied {
+    color: #ef4444;
+    font-size: 18px;
+}
+
+.recovered-key {
+    color: #38bdf8;
+    font-weight: 600;
+}
+
+/* ===== Title Animation ===== */
+.challenge-title {
+    font-size: 34px;
+    background: linear-gradient(90deg, #38bdf8, #22d3ee);
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: slideDown 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Description Animation ===== */
+.challenge-description {
+    color: #94a3b8;
+    font-size: 17px;
+    margin-top: 20px;
+    animation: fadeUp 1s ease-out forwards;
+    animation-delay: 0.3s;
+    opacity: 0;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cursor {
+    display: inline-block;
+    margin-left: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.cursor {
+    display: inline-block;
+    margin-left: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.breach-container::before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    left: -30%;
+    width: 160%;
+    height: 160%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.05), transparent 60%);
+    animation: rotateGlow 25s linear infinite;
+    z-index: 0;
+}
+
+@keyframes rotateGlow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.breach-input-area {
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 1.2s;
+    opacity: 0;
 }

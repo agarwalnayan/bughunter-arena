@@ -1,0 +1,57 @@
+<div class="breach-container">
+
+    <div class="breach-header">
+        <div class="breach-indicator"></div>
+        <h2>SECURE ADMIN GATEWAY</h2>
+        <span class="breach-version">v3.2</span>
+    </div>
+
+    <div class="breach-terminal">
+        <p>Boot sequence initiated...</p>
+        <p>Loading secure environment...</p>
+        <p>Firewall handshake complete.</p>
+        <p class="faded">System ready. Awaiting credentials.</p>
+    </div>
+
+    <div class="breach-divider"></div>
+
+    <div class="breach-input-area">
+        <label>Admin Access Code</label>
+        <div class="breach-input-group">
+            <input type="text" id="adminCode" placeholder="Enter Access Code">
+            <button type="button" onclick="checkAccess()">Verify</button>
+        </div>
+    </div>
+
+    <div id="result" class="breach-result"></div>
+
+</div>
+
+<script>
+function checkAccess(){
+
+    let input = document.getElementById("adminCode").value;
+    let key = "admin" + new Date().getFullYear();
+    let result = document.getElementById("result");
+
+    if(input === key){
+
+        result.innerHTML = `
+            <div class="access-granted">
+                🔓 ACCESS GRANTED
+            </div>
+            <div class="recovered-key">
+                frontend_is_not_security
+            </div>
+        `;
+
+    } else {
+
+        result.innerHTML = `
+            <div class="access-denied">
+                ACCESS DENIED
+            </div>
+        `;
+    }
+}
+</script>

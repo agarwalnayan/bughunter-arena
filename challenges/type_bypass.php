@@ -19,7 +19,7 @@
         <label>Admin Access Code</label>
         <div class="breach-input-group">
             <input type="text" id="adminCode" placeholder="Enter Access Code">
-            <button type="button" onclick="checkAccess()">Verify</button>
+            <button type="button" onclick="checkAccess()">Authenticate</button>
         </div>
     </div>
 
@@ -32,26 +32,22 @@ function checkAccess(){
 
     let input = document.getElementById("adminCode").value;
     let key = "admin" + new Date().getFullYear();
-    let result = document.getElementById("result");
 
     if(input === key){
 
-        result.innerHTML = `
-            <div class="access-granted">
-                🔓 ACCESS GRANTED
-            </div>
-            <div class="recovered-key">
-                frontend_is_not_security
-            </div>
-        `;
+        fetch("validate_bypass.php", {
+            method: "POST"
+        })
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("result").innerHTML = data;
+            document.querySelector(".breach-indicator").classList.add("granted");
+        });
 
     } else {
 
-        result.innerHTML = `
-            <div class="access-denied">
-                ACCESS DENIED
-            </div>
-        `;
+        document.getElementById("result").innerHTML =
+            "<div class='access-denied'>ACCESS DENIED</div>";
     }
 }
 </script>

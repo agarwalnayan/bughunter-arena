@@ -17,7 +17,7 @@ a:hover {
 }
 
 /* ================= BACKGROUND GRID (LOGIN ONLY) ================= */
-
+     
 .bg-grid {
     position: fixed;
     width: 100%;
@@ -394,13 +394,7 @@ button:hover,
 
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-
-    text-align: center;
-    font-size: 16px;
-
-    box-shadow: inset 0 0 40px rgba(56, 189, 248, 0.05);
 }
 
 .challenge-terminal {
@@ -632,6 +626,12 @@ body::after {
     margin-left: auto;
     margin-right: auto;
     position: relative;
+    z-index: 1;
+}
+
+.back-btn{
+    position: relative;
+    z-index: 999;
 }
 
 /* HEADER */
@@ -890,7 +890,8 @@ body::after {
     height: 160%;
     background: radial-gradient(circle, rgba(56, 189, 248, 0.05), transparent 60%);
     animation: rotateGlow 25s linear infinite;
-    z-index: 0;
+    z-index: -1;
+    pointer-events: none;
 }
 
 @keyframes rotateGlow {
@@ -908,3 +909,93 @@ body::after {
     animation-delay: 1.2s;
     opacity: 0;
 }
+
+/* ================= DECODE CHALLENGE ================= */
+
+.decode-container {
+    padding: 20px;
+}
+
+.decode-workspace {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+}
+
+
+.decode-editor {
+        flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.decode-editor,
+.decode-console{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.code-editor{
+    flex:1;
+}
+
+.console-output{
+    flex:1;
+}
+
+.decode-editor h2 {
+    color: #00ff88;
+    font-family: monospace;
+}
+
+.status-crashed { color: red; font-weight: bold; }
+
+.code-editor {
+    width: 100%;
+    height: 250px;
+    background: #000;
+    color: #00ff88;
+    border: 1px solid #00ff88;
+    padding: 10px;
+    font-family: monospace;
+    font-size: 14px;
+    resize: none;
+    margin-top: 15px;
+    flex:1
+}
+
+.run-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #00ff88;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.run-btn:hover { background: #00cc66; }
+
+.status-message { margin-top: 15px; font-family: monospace; }
+.decode-console {
+    flex: 1;
+}
+.decode-console h3 {
+    color: #00ff88;
+    font-family: monospace;
+        flex:1;
+    display:flex;
+    flex-direction:column;
+}
+.console-output {
+    margin-top: 10px;
+    background: #000;
+    border: 1px solid #00ff88;
+    padding: 10px;
+    height: 300px;
+    overflow: auto;
+    color: #00ff88;
+    font-family: monospace;
+    flex:1;
+}
+

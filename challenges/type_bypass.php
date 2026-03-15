@@ -16,11 +16,14 @@
     <div class="breach-divider"></div>
 
     <div class="breach-input-area">
+
         <label>Admin Access Code</label>
+
         <div class="breach-input-group">
             <input type="text" id="adminCode" placeholder="Enter Access Code">
             <button type="button" onclick="checkAccess()">Authenticate</button>
         </div>
+
     </div>
 
     <div id="result" class="breach-result"></div>
@@ -30,24 +33,33 @@
 <script>
 function checkAccess(){
 
-    let input = document.getElementById("adminCode").value;
+    let input = document.getElementById("adminCode").value.trim();
+
     let key = "admin" + new Date().getFullYear();
+
+    let challengeId = "<?php echo $challenge_id ?? 2; ?>";
 
     if(input === key){
 
-        fetch("validate_bypass.php", {
-            method: "POST"
+        fetch("validate_bypass.php",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/x-www-form-urlencoded"
+            },
+            body:"status=completed&challenge_id="+challengeId
         })
-        .then(response => response.text())
-        .then(data => {
-            document.getElementById("result").innerHTML = data;
+        .then(res=>res.text())
+        .then(data=>{
+            document.getElementById("result").innerHTML=data;
             document.querySelector(".breach-indicator").classList.add("granted");
         });
 
     } else {
 
         document.getElementById("result").innerHTML =
-            "<div class='access-denied'>ACCESS DENIED</div>";
+        "<div class='access-denied'>ACCESS DENIED</div>";
+
     }
+
 }
 </script>

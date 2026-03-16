@@ -81,7 +81,7 @@ function runPipeline(){
         steps.push(slot.innerText);
     });
 
-    fetch("validate_pipeline.php",{
+    fetch("validate_logic.php",{
         method:"POST",
         headers:{
             "Content-Type":"application/json"
@@ -89,23 +89,48 @@ function runPipeline(){
         body:JSON.stringify({steps:steps})
     })
     .then(res=>res.json())
-    .then(data=>{
+   .then(data=>{
 
-        let logs = document.getElementById("logs");
+let logs = document.getElementById("logs");
 
-        if(data.status === "correct"){
-            logs.innerHTML += "<br>> Pipeline executed successfully!";
-            logs.innerHTML += "<br>> Access granted";
-        }
-        else if(data.status === "already"){
-            logs.innerHTML += "<br>> Challenge already solved.";
-        }
-        else{
-            logs.innerHTML += "<br>> Pipeline crashed!";
-        }
+if(data.status === "correct"){
 
-    });
+logs.innerHTML += "<br>> Pipeline executed successfully!";
+logs.innerHTML += "<br>> Access granted";
+
+logs.innerHTML += "<br><br><span style='color:#22c55e;font-size:24px;font-weight:bold;'>Pipeline executed successfully!</span>";
+
+/* disable dragging */
+document.querySelectorAll(".module").forEach(m=>{
+m.setAttribute("draggable","false");
+});
+
+/* redirect after 3 seconds */
+
+setTimeout(()=>{
+window.location.href="arena.php";
+},3000);
 
 }
 
+else if(data.status === "already"){
+
+logs.innerHTML += "<br>> Challenge already solved.";
+
+setTimeout(()=>{
+window.location.href="arena.php";
+},2000);
+
+}
+
+else{
+
+logs.innerHTML += "<br>> Pipeline crashed!";
+
+}
+
+})
+}
+
 </script>
+

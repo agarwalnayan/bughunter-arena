@@ -85,74 +85,95 @@ td{
 
 let lastTopTeam = null;
 let lastSolve = null;
+let previousRanks = {};
 
 function loadData(){
-    fetch("live_data.php")
-    .then(res => res.json())
-    .then(data => {
 
-        let table = document.getElementById("leaderboard");
-        table.innerHTML = `
-            <tr>
-                <th>Rank</th>
-                <th>Team</th>
-                <th>Score</th>
-            </tr>
-        `;
+fetch("live_data.php")
+.then(res => res.json())
+.then(data => {
 
-        data.teams.forEach((team, index) => {
+let table = document.getElementById("leaderboard");
 
-            let medal = "";
-            let className = "";
+table.innerHTML = `
+<tr>
+<th>Rank</th>
+<th>Team</th>
+<th>Score</th>
+</tr>
+`;
 
-            if(index === 0){
-                medal = "🥇";
-                className = "gold";
-            }
-            else if(index === 1){
-                medal = "🥈";
-                className = "silver";
-            }
-            else if(index === 2){
-                medal = "🥉";
-                className = "bronze";
-            }
+data.teams.forEach((team,index)=>{
 
-            table.innerHTML += `
-                <tr class="${className}">
-                    <td class="rank">${medal} ${index+1}</td>
-                    <td>${team.team_name}</td>
-                    <td>${team.score}</td>
-                </tr>
-            `;
-        });
+let medal="";
+let className="";
 
-        // Confetti effect when top team changes
-        if(data.teams[0] && lastTopTeam !== data.teams[0].team_name){
-            lastTopTeam = data.teams[0].team_name;
-            document.body.style.background = "#14532d";
-            setTimeout(()=> document.body.style.background="#0b1220", 500);
-        }
-
-        // Live solve popup
-        if(data.latest && lastSolve !== data.latest.team_name + data.latest.title){
-            lastSolve = data.latest.team_name + data.latest.title;
-
-            let popup = document.getElementById("popup");
-            popup.innerHTML = `🔥 ${data.latest.team_name} solved "${data.latest.title}"`;
-            popup.style.display = "block";
-
-            document.getElementById("solveSound").play();
-
-            setTimeout(()=>{
-                popup.style.display="none";
-            }, 4000);
-        }
-
-    });
+if(index===0){
+medal="🥇";
+className="gold";
+}
+else if(index===1){
+medal="🥈";
+className="silver";
+}
+else if(index===2){
+medal="🥉";
+className="bronze";
 }
 
-setInterval(loadData, 3000);
+/* Detect rank change */
+
+let previousRank = previousRanks[team.team_name];
+let rankChange = "";
+
+if(previousRank && previousRank !== index+1){
+rankChange = "rank-change";
+}
+
+previousRanks[team.team_name] = index+1;
+
+table.innerHTML += `
+<tr class="${className} ${rankChange}">
+<td class="rank">${medal} ${index+1}</td>
+<td>${team.team_name}</td>
+<td>${team.score}</td>
+</tr>
+`;
+
+});
+
+/* Leader change flash */
+
+if(data.teams.length > 0 && lastTopTeam !== data.teams[0].team_name){
+lastTopTeam = data.teams[0].team_name;
+document.body.style.background="#14532d";
+setTimeout(()=>document.body.style.background="#0b1220",500);
+}
+
+/* Solve popup */
+
+if(data.latest && lastSolve !== data.latest.team_name + data.latest.title){
+
+lastSolve = data.latest.team_name + data.latest.title;
+
+let popup=document.getElementById("popup");
+
+popup.innerHTML = `🔥 ${data.latest.team_name} solved "${data.latest.title}"`;
+
+popup.style.display="block";
+
+document.getElementById("solveSound").play();
+
+setTimeout(()=>{
+popup.style.display="none";
+},4000);
+
+}
+
+});
+}
+
+setInterval(loadData,2000);
 loadData();
 
 </script>

@@ -8,26 +8,93 @@ $result = $conn->query("SELECT * FROM teams
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Leaderboard</title>
-    <link rel="stylesheet" href="style.css">
+<title>Leaderboard</title>
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<h2>🏆 Live Leaderboard</h2>
-<hr>
+<div class="leaderboard-wrapper">
+
+<h2 class="leaderboard-title">🏆 LIVE LEADERBOARD</h2>
+
+<div class="leaderboard-card">
+
+<table class="leaderboard-table">
+
+<tr>
+<th>Rank</th>
+<th>Team</th>
+<th>Score</th>
+</tr>
 
 <?php
+$rank = 1;
+
 while($row = $result->fetch_assoc()){
-    echo "<p>".$row['team_name']." - ".$row['score']." pts</p>";
+
+$class = "";
+if($rank == 1) $class = "gold";
+elseif($rank == 2) $class = "silver";
+elseif($rank == 3) $class = "bronze";
+
+echo "<tr class='$class'>
+<td>".$rank."</td>
+<td>".$row['team_name']."</td>
+<td>".$row['score']." pts</td>
+</tr>";
+
+$rank++;
 }
 ?>
 
-<a href="arena.php">Back to Arena</a>
+</table>
+
+</div>
+
+<a class="back-btn" href="arena.php">⬅ Back to Arena</a>
+
+</div>
 
 <script>
-setTimeout(function(){
-   window.location.reload();
-}, 5000);
+async function loadLeaderboard(){
+
+const res = await fetch("leaderboard_data.php");
+const data = await res.json();
+
+let html = `
+<tr>
+<th>Rank</th>
+<th>Team</th>
+<th>Score</th>
+</tr>
+`;
+
+data.forEach((team,index)=>{
+
+let className="";
+
+if(index==0) className="gold";
+else if(index==1) className="silver";
+else if(index==2) className="bronze";
+
+html += `
+<tr class="${className}">
+<td>${index+1}</td>
+<td>${team.team_name}</td>
+<td>${team.score} pts</td>
+</tr>
+`;
+
+});
+
+document.querySelector(".leaderboard-table").innerHTML = html;
+
+}
+
+loadLeaderboard();
+
+setInterval(loadLeaderboard,10000);
 </script>
 
 </body>

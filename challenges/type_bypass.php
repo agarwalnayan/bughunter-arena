@@ -11,6 +11,7 @@
         <p>Loading secure environment...</p>
         <p>Firewall handshake complete.</p>
         <p class="faded">System ready. Awaiting credentials.</p>
+        <p class="faded">[system-log] Initializing access code generator...</p>
     </div>
 
     <div class="breach-divider"></div>
@@ -31,6 +32,10 @@
 </div>
 
 <script>
+    /*Challenge 2 Solution Logic
+    Password format = admin + current year
+    Players must inspect the JS and reverse the logic.*/
+
 function checkAccess(){
 
     let input = document.getElementById("adminCode").value.trim();

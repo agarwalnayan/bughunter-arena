@@ -109,7 +109,7 @@ m.setAttribute("draggable","false");
 
 setTimeout(()=>{
 window.location.href="arena.php";
-},3000);
+},1000);
 
 }
 

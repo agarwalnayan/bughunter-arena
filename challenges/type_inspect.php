@@ -73,7 +73,7 @@ if(!isset($_SESSION['team_id'])){
 
 <div class="inspect-container">
 
-<div class="challenge-title">🕵️ Ghost in the Markup</div>
+<div class="challenge-title">💬 Left in the Comments</div>
 
 <div class="challenge-desc">
 The system claims everything is clean.<br>
@@ -96,7 +96,7 @@ Not everything speaks in HTML. Some whispers echo in developer tools.
 </div>
 
 <div id="inspectResult" class="inspect-result"></div>
-
+<!-- Recovered fragment: markup_residue_2026 -->
 </div>
 
 

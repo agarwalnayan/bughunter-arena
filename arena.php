@@ -30,7 +30,7 @@ if(time() >= $end_time){
 
 /* ================= FETCH DATA ================= */
 
-$result = $conn->query("SELECT * FROM challenges ORDER BY points ASC");
+$result = $conn->query("SELECT * FROM challenges ORDER BY id ASC");
 
 $team_score = $conn->query("SELECT score FROM teams WHERE id=$team_id")
                    ->fetch_assoc()['score'];

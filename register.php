@@ -2,17 +2,18 @@
 session_start();
 include 'config.php';
 
-if(isset($_POST['register'])){
+// 🔥 Check registration status
+$event = $conn->query("SELECT registration_open FROM event_control WHERE id=1")->fetch_assoc();
+
+if(isset($_POST['register']) && $event['registration_open']){
 
     $team = trim($_POST['team']);
     $member1 = trim($_POST['member1']);
     $member2 = trim($_POST['member2']);
     $college = trim($_POST['college']);
 
-    // 🔐 HASH THE PASSWORD
     $pass = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
-    // Check if team already exists
     $check = $conn->prepare("SELECT id FROM teams WHERE team_name=?");
     $check->bind_param("s", $team);
     $check->execute();
@@ -53,11 +54,14 @@ if(isset($_POST['register'])){
 
         <h1>Team Registration</h1>
 
+        <p id="reg-status" style="color:red; text-align:center;"></p>
+
         <?php 
         if(isset($error)) echo "<p class='error'>$error</p>";
         if(isset($success)) echo "<p class='success'>$success</p>";
         ?>
 
+        <?php if($event['registration_open']) { ?>
         <form method="POST">
             <input type="text" name="team" placeholder="Team Name" required>
             <input type="text" name="member1" placeholder="Member 1 Name" required>
@@ -66,6 +70,9 @@ if(isset($_POST['register'])){
             <input type="password" name="password" placeholder="Create Password" required>
             <button name="register">Register Team</button>
         </form>
+        <?php } else { ?>
+            <p style="color:red; text-align:center;">Registration is closed</p>
+        <?php } ?>
 
         <p class="register-link">
             Already Registered? <a href="index.php">Login Here</a>
@@ -74,6 +81,8 @@ if(isset($_POST['register'])){
     </div>
 
 </div>
+
+<script src="event_check.js"></script>
 
 </body>
 </html>

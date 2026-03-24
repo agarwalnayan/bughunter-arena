@@ -16,7 +16,24 @@ $totalSubs = $conn->query("SELECT COUNT(*) as s FROM submissions")->fetch_assoc(
 $leader = $conn->query("SELECT team_name, score FROM teams ORDER BY score DESC LIMIT 1")->fetch_assoc();
 $teams = $conn->query("SELECT * FROM teams ORDER BY score DESC");
 
-$currentTime = date("H:i:s");
+/* ================= TIMER LOGIC ================= */
+$remaining = 0;
+
+if($event['is_active'] && $event['start_time']){
+    
+    $start = strtotime($event['start_time']);
+    $duration = $event['duration_minutes'] ?? 180;
+
+    $end = $start + ($duration * 60);
+
+    $remaining = $end - time();
+    if($remaining < 0) $remaining = 0;
+
+    // Auto stop event
+    if($remaining <= 0){
+        $conn->query("UPDATE event_control SET is_active=0 WHERE id=1");
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -29,9 +46,9 @@ $currentTime = date("H:i:s");
 
 <div class="admin-wrapper">
 
-<h1>Bug Hunter Control Center</h1>
+<h1>Bug Hunter Admin Panel</h1>
 
-<!-- RESET SUCCESS MESSAGE -->
+<!-- RESET MESSAGE -->
 <?php if(isset($_SESSION['reset_message'])) { ?>
     <div style="background:#065f46;padding:12px;border-radius:8px;margin-bottom:20px;">
         <?php 
@@ -58,8 +75,15 @@ $currentTime = date("H:i:s");
     </div>
 
     <div>
-        Server Time:
-        <strong><?php echo $currentTime; ?></strong>
+        Time Left:
+        <strong id="timer">
+            <?php 
+            $h = floor($remaining / 3600);
+            $m = floor(($remaining % 3600) / 60);
+            $s = $remaining % 60;
+            echo sprintf("%02d:%02d:%02d", $h, $m, $s);
+            ?>
+        </strong>
     </div>
 </div>
 
@@ -100,8 +124,8 @@ $currentTime = date("H:i:s");
     <a href="download.php" class="btn">Download CSV</a>
 
     <a href="leaderboard_display.php" target="_blank" class="btn">
-    Projector Leaderboard
-</a>
+        Projector Leaderboard
+    </a>
 </div>
 
 <!-- LEADERBOARD -->
@@ -171,6 +195,32 @@ while($team = $teams->fetch_assoc()) {
 
 </div>
 
+<!-- TIMER -->
+<script>
+let timeLeft = <?php echo $remaining; ?>;
+
+function updateTimer(){
+    if(timeLeft <= 0){
+        document.getElementById("timer").innerText = "Time Up!";
+        return;
+    }
+
+    let h = Math.floor(timeLeft / 3600);
+    let m = Math.floor((timeLeft % 3600) / 60);
+    let s = timeLeft % 60;
+
+    document.getElementById("timer").innerText =
+        String(h).padStart(2,'0') + ":" +
+        String(m).padStart(2,'0') + ":" +
+        String(s).padStart(2,'0');
+
+    timeLeft--;
+}
+
+setInterval(updateTimer, 1000);
+</script>
+
+<!-- ONLY ONE REFRESH SYSTEM -->
 <script>
 setTimeout(function(){
     window.location.reload();

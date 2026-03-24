@@ -12,6 +12,29 @@ if(isset($_POST['login'])){
 }
 ?>
 
+<script>
+let lastState = null;
+
+function checkForChanges(){
+    fetch('event_status.php')
+    .then(res => res.json())
+    .then(data => {
+
+        let currentState = JSON.stringify(data);
+
+        if(lastState && lastState !== currentState){
+            // 🔥 something changed → reload
+            location.reload();
+        }
+
+        lastState = currentState;
+    });
+}
+
+// check every 2 sec
+setInterval(checkForChanges, 2000);
+</script>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -21,7 +44,7 @@ if(isset($_POST['login'])){
 <body>
 
 <div class="admin-login">
-    <h2>Bug Hunter Admin</h2>
+    <h2>Bug Hunter Admin Panel</h2>
 
     <?php if(isset($error)) echo "<p style='color:red'>$error</p>"; ?>
 

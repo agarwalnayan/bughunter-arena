@@ -2,12 +2,21 @@
 session_start();
 include 'config.php';
 
+/* =========================
+   FETCH REGISTRATION STATUS
+========================= */
+$regResult = $conn->query("SELECT registration_open FROM event_control WHERE id=1");
+$regRow = $regResult->fetch_assoc();
+$registration_open = $regRow['registration_open'];
+
+/* =========================
+   LOGIN LOGIC
+========================= */
 if(isset($_POST['login'])){
 
     $team = trim($_POST['team']);
     $pass = $_POST['password'];
 
-    // Step 1: Get team by name ONLY
     $stmt = $conn->prepare("SELECT * FROM teams WHERE team_name=?");
     $stmt->bind_param("s", $team);
     $stmt->execute();
@@ -17,7 +26,6 @@ if(isset($_POST['login'])){
 
         $row = $result->fetch_assoc();
 
-        // Step 2: Verify hashed password
         if(password_verify($pass, $row['password'])){
 
             $_SESSION['team_id'] = $row['id'];
@@ -51,25 +59,37 @@ if(isset($_POST['login'])){
     <div class="auth-card">
 
         <h1>🐞 Bug Hunter Arena</h1>
+
         <p class="tagline">
-    Reverse. Decode. Dominate<span class="cursor">|</span>
-    </p>
+            Reverse. Decode. Dominate<span class="cursor">|</span>
+        </p>
 
         <?php if(isset($error)) echo "<p class='error'>$error</p>"; ?>
 
+        <!-- LOGIN FORM -->
         <form method="POST">
             <input type="text" name="team" placeholder="Team Name" required>
             <input type="password" name="password" placeholder="Password" required>
             <button name="login">Enter Arena</button>
         </form>
 
+        <p id="event-status" style="color:orange; text-align:center;"></p>
+
+        <!-- REGISTRATION CONTROL -->
         <p class="register-link">
-            New Team? <a href="register.php">Register Now</a>
+            <?php if($registration_open == 1){ ?>
+                New Team? <a href="register.php">Register Now</a>
+            <?php } else { ?>
+                <span style="color:red;">⛔ Registration Closed</span>
+            <?php } ?>
         </p>
 
     </div>
 
 </div>
+
+<!-- EVENT LIVE CHECK (AUTO STOP SYSTEM) -->
+<script src="event_check.js"></script>
 
 </body>
 </html>

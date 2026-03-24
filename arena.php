@@ -10,6 +10,10 @@ if(!isset($_SESSION['team_id'])){
 
 $team_id = $_SESSION['team_id'];
 
+header("Cache-Control: no-cache, no-store, must-revalidate");
+header("Pragma: no-cache");
+header("Expires: 0");
+
 /* ================= EVENT CONTROL ================= */
 
 $event = $conn->query("SELECT * FROM event_control WHERE id=1")->fetch_assoc();
@@ -19,8 +23,13 @@ if($event['is_active'] == 0){
     exit();
 }
 
+if(!$event['start_time']){
+    header("Location: waiting.php");
+    exit();
+}
+
 $start_time = strtotime($event['start_time']);
-$duration = $event['duration_minutes'] * 60;
+$duration = ($event['duration_minutes'] ?? 180) * 60;
 $end_time = $start_time + $duration;
 
 if(time() >= $end_time){
@@ -146,7 +155,9 @@ function updateTimer() {
 
 setInterval(updateTimer, 1000);
 updateTimer();
+
 </script>
 
+<script src="event_check.js"></script>
 </body>
 </html>

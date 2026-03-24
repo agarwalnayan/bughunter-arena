@@ -1240,3 +1240,47 @@ text-align:left;
 font-family:monospace;
 color:#38bdf8;
 }
+
+#bh5-container{
+    text-align:center;
+    color:#ffffff;
+    font-family:'Segoe UI', sans-serif;
+}
+
+#bh5-title{
+    font-size:32px;
+    color:#ff4d4d;
+    margin-bottom:10px;
+}
+
+#bh5-subtitle{
+    opacity:0.7;
+    margin-bottom:20px;
+}
+
+#bh5-retry-btn{
+    padding:12px 25px;
+    background:#3b82f6;
+    border:none;
+    color:white;
+    cursor:pointer;
+    border-radius:6px;
+}
+
+#bh5-console{
+    margin-top:20px;
+    padding:15px;
+    background:#111827;
+    border-radius:6px;
+    min-height:60px;
+}
+
+#bh5-msg{
+    margin-top:20px;
+}
+
+#bh5-hint-line{
+    margin-top:30px;
+    font-size:13px;
+    opacity:0.5;
+}

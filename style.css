@@ -1258,13 +1258,53 @@ color:#38bdf8;
     margin-bottom:20px;
 }
 
-#bh5-retry-btn{
+#bh5-grid{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    margin:30px 0;
+    flex-wrap:wrap;
+}
+
+.bh5-node{
+    padding:18px 30px;
+    background:#1f2937;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.25s;
+    user-select:none;              /* 🔥 stops text selection */
+    border:2px solid transparent; /* 🔥 gives button feel */
+    font-weight:600;
+}
+
+.bh5-node:hover{
+    background:#374151;
+    border:2px solid #3b82f6;
+}
+
+.bh5-node:active{
+    transform:scale(0.96); /* 🔥 click feedback */
+}
+
+.active{
+    color:#00ff88;
+}
+
+.locked{
+    color:#ff4d4d;
+}
+
+#bh5-action-btn{
     padding:12px 25px;
     background:#3b82f6;
     border:none;
     color:white;
     cursor:pointer;
     border-radius:6px;
+}
+
+#bh5-action-btn:hover{
+    background:#2563eb;
 }
 
 #bh5-console{
@@ -1279,8 +1319,128 @@ color:#38bdf8;
     margin-top:20px;
 }
 
-#bh5-hint-line{
-    margin-top:30px;
-    font-size:13px;
-    opacity:0.5;
+/* ===== CHALLENGE 6 FINAL LAYOUT ===== */
+
+#c6_boot {
+    text-align: center;
+    margin-top: 120px;
+    color: #00ffcc;
+    font-family: monospace;
+}
+
+#c6_main {
+    padding: 25px;
+    color: #00ffcc;
+    font-family: monospace;
+}
+
+.c6_hidden {
+    display: none;
+}
+
+/* status */
+#c6_status {
+    margin-bottom: 10px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+#c6_title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* MAIN LAYOUT */
+.c6_layout {
+    display: flex;
+    gap: 20px;
+}
+
+/* LEFT SIDE */
+.c6_left {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* MEMORY */
+.c6_memory {
+    background: #0a0a0a;
+    border: 1px solid #00ffcc;
+    padding: 15px;
+}
+
+/* TERMINAL */
+.c6_terminal {
+    background: #0a0a0a;
+    border: 1px solid #00ffcc;
+    padding: 15px;
+}
+
+/* RIGHT SIDE (MAIN CODE) */
+.c6_codepanel {
+    width: 70%;
+    background: #050505;
+    border: 1px solid #00ffcc;
+    padding: 15px;
+    box-shadow: 0 0 20px #00ffcc;
+}
+
+/* INPUTS */
+#c6_main input,
+#c6_main textarea {
+    width: 100%;
+    margin-bottom: 12px;
+    background: #000;
+    color: #00ffcc;
+    border: 1px solid #00ffcc;
+}
+
+/* CODE AREA */
+#c6_code {
+    height: 500px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* TERMINAL OUTPUT */
+#c6_output {
+    background: #000;
+    height: 180px;
+    padding: 10px;
+    border: 1px solid #00ffcc;
+    margin-bottom: 10px;
+    overflow-y: auto;
+    white-space: pre-line;
+}
+
+/* BUTTONS */
+#c6_main button {
+    padding: 10px 14px;
+    margin-right: 8px;
+    background: #000;
+    color: #00ffcc;
+    border: 1px solid #00ffcc;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#c6_main button:hover {
+    background: #00ffcc;
+    color: #000;
+}
+
+/* HINT BOX */
+#c6_hintbox {
+    margin-top: 10px;
+    padding: 30px;
+    border: 1px dashed #00ffcc;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* STATUS TEXT */
+#c6_status_text {
+    font-weight: bold;
 }

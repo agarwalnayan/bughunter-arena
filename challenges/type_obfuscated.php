@@ -5,11 +5,10 @@ if(isset($_GET['bh5_data'])){
     echo json_encode([
         "status" => "error",
         "message" => "System fetch failed",
-
-        // 🔥 ONLY NETWORK HINTS
-        "clue1" => "The system requires a secret.",
-        "clue2" => "Secrets are rarely alone.",
-        "clue3" => "Arrays are iterable."
+        "hint1" => "The system requires a secret",
+        "hint2" => "Secrets are rarely alone",
+        "hint3" => "Arrays are iterable",
+        "hint4" => "Index matters"
     ]);
     exit();
 }
@@ -17,59 +16,107 @@ if(isset($_GET['bh5_data'])){
 
 <div id="bh5-container">
 
-<h2 id="bh5-title">⚠️ CORE SYSTEM FAILURE</h2>
-<p id="bh5-subtitle">Network error detected. Unable to load system module.</p>
+<h2 id="bh5-title">⚠️ SYSTEM DEFENSE GRID</h2>
+<p id="bh5-subtitle">Activate all nodes to access core system</p>
 
-<button id="bh5-retry-btn">Retry Connection</button>
+<!-- NODES -->
+<div id="bh5-grid">
 
-<div id="bh5-console" class="console-output"></div>
+    <div class="bh5-node" onclick="toggleNode(this)">NODE A 🔴</div>
+    <div class="bh5-node" onclick="toggleNode(this)">NODE B 🔴</div>
 
+    <div id="coreNode" class="bh5-node locked">
+        CORE NODE 🔒
+    </div>
+
+</div>
+
+<!-- ACTION BUTTON -->
+<button id="bh5-action-btn" onclick="applyPatch()">Apply Patch</button>
+
+<div id="bh5-console"></div>
 <div id="bh5-msg"></div>
-
-<p id="bh5-hint-line">System unstable... data missing.</p>
 
 </div>
 
 <script>
 
-function secret(i){
-    const data = ["log_err", "temp_cache", "ROOT_ACCESS_PATCH", "fallback"];
-    
-    if(i !== undefined){
-        console.log("System hint: maybe try restoreSystem(key)");
-    }
-    return data[i];
-}
+/* =========================
+   🎮 NODE INTERACTION
+========================= */
 
+function toggleNode(el){
+    if(el.classList.contains("active")) return;
 
-function restoreSystem(key){
-
-    if(key === "INVALID_PATCH"){
-        completeChallenge();
-    } else {
-        console.log("System still corrupted...");
-    }
+    el.classList.add("active");
+    el.innerText = el.innerText.replace("🔴","🟢");
 }
 
 /* =========================
-   🔁 RETRY BUTTON
+   🔐 SYSTEM STATE
 ========================= */
 
-document.getElementById("bh5-retry-btn").addEventListener("click", function(){
+let systemPatched = false;
 
-    fetch("/bughunter/challenges/type_obfuscated.php?bh5_data=1")
-    .then(res => res.json())
-    .then(data => {
+/* =========================
+   🔍 SECRET FUNCTION
+========================= */
 
+const secret = (function(){
+
+    const hidden = ["log_err", "temp_cache", btoa("ROOT_ACCESS_PATCH"), "fallback"];
+
+    return function(i){
+
+        let value = hidden[i];
+
+        if(i === 2){
+            value = atob(value);
+            systemPatched = true;
+            console.log("System ready...");
+        }
+
+        return value;
+    }
+
+})();
+
+/* =========================
+   🧠 APPLY PATCH LOGIC
+========================= */
+
+function applyPatch(){
+
+    // trigger network (for hints)
+    fetch("challenges/type_obfuscated.php?bh5_data=1");
+
+    if(!systemPatched){
         document.getElementById("bh5-console").innerHTML =
-            "Reinitialization failed...<br><span style='opacity:0.5;'>Check network activity</span>";
+        "Patch failed... Possible Network issues.";
+        return;
+    }
 
-        // ❌ NO console hints (as you wanted)
+    unlockCore();
+}
 
-    });
+/* =========================
+   🔓 UNLOCK CORE
+========================= */
 
-});
+function unlockCore(){
 
+    let core = document.getElementById("coreNode");
+
+    core.classList.remove("locked");
+    core.classList.add("active");
+
+    core.innerText = "CORE NODE 🟢";
+
+    document.getElementById("bh5-console").innerHTML =
+        "Core unlocked successfully...";
+
+    completeChallenge();
+}
 
 /* =========================
    ✅ COMPLETE
@@ -79,7 +126,7 @@ function completeChallenge(){
 
 let challengeId = <?php echo $challenge_id; ?>;
 
-fetch("/bughunter/challenges/validate_obfuscated.php",{
+fetch("validate_obfuscated.php",{
 
 method:"POST",
 
@@ -90,14 +137,13 @@ headers:{
 body:"status=completed&challenge_id="+challengeId
 
 })
-
 .then(res=>res.text())
 .then(data=>{
 
 document.getElementById("bh5-msg").innerHTML = data;
 
 setTimeout(function(){
-window.location.href="/bughunter/arena.php";
+window.location.href="arena.php";
 },2000);
 
 });

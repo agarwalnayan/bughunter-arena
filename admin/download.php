@@ -1,6 +1,6 @@
 <?php
-session_start();
 include "../config.php";
+session_start();
 
 header('Content-Type: text/csv');
 header('Content-Disposition: attachment;filename=leaderboard.csv');

@@ -1,26 +1,29 @@
 <?php
-session_start();
 include 'config.php';
+session_start();
 
-// 🔐 Login check
+// Security: Prevent back cache first
+header("Cache-Control: no-cache, no-store, must-revalidate");
+header("Pragma: no-cache");
+header("Expires: 0");
+
+// Security: Login check
 if(!isset($_SESSION['team_id'])){
     header("Location: index.php");
     exit();
 }
 
-// 🔐 Fetch event status
-$event = $conn->query("SELECT is_active FROM event_control WHERE id=1")->fetch_assoc();
+// Security: Fetch event status with prepared statement
+$event_stmt = $conn->prepare("SELECT is_active FROM event_control WHERE id=1");
+$event_stmt->execute();
+$event = $event_stmt->get_result()->fetch_assoc();
 
 // If event already started → go to arena
-if($event['is_active'] == 1){
+if($event && $event['is_active'] == 1){
     header("Location: arena.php");
     exit();
 }
 
-// 🔐 Prevent back cache (VERY IMPORTANT)
-header("Cache-Control: no-cache, no-store, must-revalidate");
-header("Pragma: no-cache");
-header("Expires: 0");
 ?>
 
 <!DOCTYPE html>
@@ -41,6 +44,8 @@ header("Expires: 0");
     <h1>🐞 BUG HUNTER ARENA</h1>
 
     <p class="status">⏳ Waiting for admin to start the event...</p>
+
+    <p style="color:#64748b;font-size:12px;">Logged in as: <?php echo htmlspecialchars($_SESSION['team_name'] ?? 'Unknown', ENT_QUOTES, 'UTF-8'); ?></p>
 
     <div class="loader"></div>
 

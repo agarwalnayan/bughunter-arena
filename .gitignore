@@ -1,0 +1,22 @@
+# Environment Configuration (contains sensitive data)
+.env
+
+# XAMPP/PHP logs
+*.log
+logs/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+cache/

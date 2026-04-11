@@ -1,13 +1,14 @@
 <?php
-session_start();
 include 'config.php';
+session_start();
 
 /* =========================
    FETCH REGISTRATION STATUS
 ========================= */
-$regResult = $conn->query("SELECT registration_open FROM event_control WHERE id=1");
-$regRow = $regResult->fetch_assoc();
-$registration_open = $regRow['registration_open'];
+$reg_stmt = $conn->prepare("SELECT registration_open FROM event_control WHERE id=1");
+$reg_stmt->execute();
+$regRow = $reg_stmt->get_result()->fetch_assoc();
+$registration_open = $regRow['registration_open'] ?? 0;
 
 /* =========================
    LOGIN LOGIC
@@ -17,7 +18,7 @@ if(isset($_POST['login'])){
     $team = trim($_POST['team']);
     $pass = $_POST['password'];
 
-    $stmt = $conn->prepare("SELECT * FROM teams WHERE team_name=?");
+    $stmt = $conn->prepare("SELECT id, team_name, password FROM teams WHERE team_name = ?");
     $stmt->bind_param("s", $team);
     $stmt->execute();
     $result = $stmt->get_result();
@@ -27,8 +28,10 @@ if(isset($_POST['login'])){
         $row = $result->fetch_assoc();
 
         if(password_verify($pass, $row['password'])){
-
-            $_SESSION['team_id'] = $row['id'];
+            // Security: Regenerate session ID on login
+            session_regenerate_id(true);
+            
+            $_SESSION['team_id'] = (int)$row['id'];
             $_SESSION['team_name'] = $row['team_name'];
 
             header("Location: waiting.php");
@@ -64,7 +67,7 @@ if(isset($_POST['login'])){
             Reverse. Decode. Dominate<span class="cursor">|</span>
         </p>
 
-        <?php if(isset($error)) echo "<p class='error'>$error</p>"; ?>
+        <?php if(isset($error)) echo "<p class='error'>" . htmlspecialchars($error, ENT_QUOTES, 'UTF-8') . "</p>"; ?>
 
         <!-- LOGIN FORM -->
         <form method="POST">

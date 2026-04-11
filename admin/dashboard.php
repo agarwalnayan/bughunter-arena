@@ -1,12 +1,11 @@
 <?php
+include "../config.php";
 session_start();
+
 if(!isset($_SESSION['admin'])){
     header("Location: login.php");
     exit();
 }
-
-include "../config.php";
-date_default_timezone_set('Asia/Kolkata');
 
 $event = $conn->query("SELECT * FROM event_control WHERE id=1")->fetch_assoc();
 
@@ -22,7 +21,7 @@ $remaining = 0;
 if($event['is_active'] && $event['start_time']){
     
     $start = strtotime($event['start_time']);
-    $duration = $event['duration_minutes'] ?? 180;
+    $duration = $event['duration_minutes'] ?? 120; // Default 2 hours
 
     $end = $start + ($duration * 60);
 

@@ -1,9 +1,19 @@
 let lastRegState = null;
+let lastEventState = null;
 
 setInterval(() => {
-    fetch('check_event.php')
+    // Add timestamp to prevent caching
+    fetch('check_event.php?t=' + Date.now())
     .then(res => res.json())
     .then(data => {
+        
+        // Detect any state change and reload immediately
+        const currentState = data.is_active + '-' + data.registration_open;
+        if(lastEventState && lastEventState !== currentState){
+            location.reload();
+            return;
+        }
+        lastEventState = currentState;
 
         const path = window.location.pathname;
 

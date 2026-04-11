@@ -1,39 +1,40 @@
 <?php
-date_default_timezone_set('Asia/Kolkata');
-session_start();
 include 'config.php';
+session_start();
 
-/* ================= SECURITY CHECKS ================= */
+// Security: Prevent back button cache (must be first)
+header("Cache-Control: no-cache, no-store, must-revalidate");
+header("Pragma: no-cache");
+header("Expires: 0");
 
-// 🔐 Login check
+// Security: Login check
 if(!isset($_SESSION['team_id'])){
     header("Location: index.php");
     exit();
 }
 
-// 🔐 Event check (VERY IMPORTANT)
-$event = $conn->query("SELECT is_active, start_time, duration_minutes FROM event_control WHERE id=1")->fetch_assoc();
+// Security: Event check with prepared statement
+$stmt = $conn->prepare("SELECT is_active, start_time, duration_minutes FROM event_control WHERE id=1");
+$stmt->execute();
+$event = $stmt->get_result()->fetch_assoc();
 
-if(!$event['is_active']){
+if(!$event || !$event['is_active']){
     header("Location: waiting.php");
     exit();
 }
 
-// 🔐 Time check (prevent playing after time ends)
+// Security: Time check (prevent playing after time ends)
 if($event['start_time']){
     $start = strtotime($event['start_time']);
-    $end = $start + ($event['duration_minutes'] * 60);
+    // Use duration from database ONLY (admin controlled)
+    $duration_minutes = (int)($event['duration_minutes'] ?? 120);
+    $end = $start + ($duration_minutes * 60);
 
     if(time() >= $end){
-        echo "<h2 style='text-align:center;margin-top:50px;'>⛔ Event Ended!</h2>";
+        echo "<h2 style='text-align:center;margin-top:50px;'> Event Ended!</h2>";
         exit();
     }
 }
-
-// 🔐 Prevent back button cache
-header("Cache-Control: no-cache, no-store, must-revalidate");
-header("Pragma: no-cache");
-header("Expires: 0");
 
 /* ================= VALIDATE CHALLENGE ================= */
 
@@ -42,10 +43,15 @@ if(!isset($_GET['id'])){
     exit();
 }
 
-$challenge_id = intval($_GET['id']);
-$team_id = $_SESSION['team_id'];
+// Security: Cast to int to prevent injection
+$challenge_id = (int)$_GET['id'];
+$team_id = (int)$_SESSION['team_id'];
 
-$result = $conn->query("SELECT * FROM challenges WHERE id=$challenge_id");
+// Security: Use prepared statement
+$stmt = $conn->prepare("SELECT * FROM challenges WHERE id = ?");
+$stmt->bind_param("i", $challenge_id);
+$stmt->execute();
+$result = $stmt->get_result();
 
 if($result->num_rows == 0){
     echo "Invalid Challenge";
@@ -58,8 +64,7 @@ $row = $result->fetch_assoc();
 <!DOCTYPE html>
 <html>
 <head>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title><?php echo $row['title']; ?></title>
+<title><?php echo htmlspecialchars($row['title'] ?? 'Challenge', ENT_QUOTES, 'UTF-8'); ?></title>
 <link rel="stylesheet" href="/bughunter/style.css">
 </head>
 
@@ -71,16 +76,16 @@ $row = $result->fetch_assoc();
         <!-- HEADER -->
         <div class="challenge-header">
             <h1 class="challenge-title">
-                <?php echo $row['title']; ?>
+                <?php echo htmlspecialchars($row['title'] ?? '', ENT_QUOTES, 'UTF-8'); ?>
             </h1>
 
             <div class="challenge-meta">
                 <span class="meta-pill">
-                    <?php echo $row['points']; ?> Points
+                    <?php echo (int)($row['points'] ?? 0); ?> Points
                 </span>
 
                 <span class="meta-pill difficulty">
-                    <?php echo $row['category']; ?>
+                    <?php echo htmlspecialchars($row['category'] ?? '', ENT_QUOTES, 'UTF-8'); ?>
                 </span>
             </div>
         </div>
@@ -89,13 +94,19 @@ $row = $result->fetch_assoc();
         <div class="challenge-terminal">
 
             <?php
-            $type = $row['type'];
-            $path = "challenges/type_" . $type . ".php";
-
-            if(file_exists($path)){
-                include $path;
+            // Security: Whitelist allowed challenge types to prevent LFI
+            $allowed_types = ['inspect', 'decode', 'bypass', 'logic', 'obfuscated', 'final'];
+            $type = $row['type'] ?? '';
+            
+            if(in_array($type, $allowed_types, true)){
+                $path = "challenges/type_" . $type . ".php";
+                if(file_exists($path)){
+                    include $path;
+                } else {
+                    echo "Challenge type not configured.";
+                }
             } else {
-                echo "Challenge type not configured.";
+                echo "Invalid challenge type.";
             }
             ?>
 

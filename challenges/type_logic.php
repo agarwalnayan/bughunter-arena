@@ -1,3 +1,62 @@
+<style>
+.challenge-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 30px;
+    background: rgba(15, 23, 42, 0.8);
+    border-radius: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+.modules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(30, 41, 59, 0.5);
+    border-radius: 8px;
+}
+.module {
+    padding: 10px 15px;
+    background: #1e293b;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 6px;
+    cursor: move;
+    font-size: 13px;
+}
+.pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(30, 41, 59, 0.5);
+    border-radius: 8px;
+}
+.slot {
+    padding: 15px 25px;
+    background: #0f172a;
+    border: 2px dashed rgba(56, 189, 248, 0.4);
+    border-radius: 8px;
+    min-width: 100px;
+    text-align: center;
+}
+.arrow {
+    font-size: 20px;
+    color: #38bdf8;
+}
+.logs {
+    margin-top: 20px;
+    padding: 15px;
+    background: #0f172a;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 13px;
+    min-height: 100px;
+}
+</style>
+
 <div class="challenge-container">
 
     <h2>⚡ AUTHENTICATION PIPELINE</h2>

@@ -1,13 +1,19 @@
 <?php
+include '../config.php';
 session_start();
 
+// Admin credentials now loaded from .env file via config.php
+$admin_user = env('ADMIN_USERNAME', 'adminbughunter');
+$admin_pass = env('ADMIN_PASSWORD', 'bug@1234');
+
 if(isset($_POST['login'])){
-    if($_POST['username']=="adminbughunter" && $_POST['password']=="bug@1234"){
-        $_SESSION['admin']=true;
+    if($_POST['username'] === $admin_user && $_POST['password'] === $admin_pass){
+        $_SESSION['admin'] = true;
+        session_regenerate_id(true);
         header("Location: dashboard.php");
         exit();
     } else {
-        $error="Invalid Credentials";
+        $error = "Invalid Credentials";
     }
 }
 ?>

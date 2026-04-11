@@ -1,8 +1,6 @@
 <?php
-include 'config.php';
-
-$result = $conn->query("SELECT * FROM teams 
-                        ORDER BY score DESC, last_submit ASC");
+// leaderboard.php - Pure client-side rendering via AJAX
+// No server-side database queries needed - JavaScript handles all data fetching
 ?>
 
 <!DOCTYPE html>
@@ -21,33 +19,14 @@ $result = $conn->query("SELECT * FROM teams
 <div class="leaderboard-card">
 
 <table class="leaderboard-table">
-
 <tr>
 <th>Rank</th>
 <th>Team</th>
 <th>Score</th>
 </tr>
-
-<?php
-$rank = 1;
-
-while($row = $result->fetch_assoc()){
-
-$class = "";
-if($rank == 1) $class = "gold";
-elseif($rank == 2) $class = "silver";
-elseif($rank == 3) $class = "bronze";
-
-echo "<tr class='$class'>
-<td>".$rank."</td>
-<td>".$row['team_name']."</td>
-<td>".$row['score']." pts</td>
-</tr>";
-
-$rank++;
-}
-?>
-
+<tr>
+<td colspan="3" style="text-align:center;color:#64748b;">Loading...</td>
+</tr>
 </table>
 
 </div>

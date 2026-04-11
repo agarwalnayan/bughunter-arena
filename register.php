@@ -1,9 +1,11 @@
 <?php
-session_start();
 include 'config.php';
+session_start();
 
-// 🔥 Check registration status
-$event = $conn->query("SELECT registration_open FROM event_control WHERE id=1")->fetch_assoc();
+// Check registration status with prepared statement
+$event_stmt = $conn->prepare("SELECT registration_open FROM event_control WHERE id=1");
+$event_stmt->execute();
+$event = $event_stmt->get_result()->fetch_assoc();
 
 if(isset($_POST['register']) && $event['registration_open']){
 
@@ -14,7 +16,7 @@ if(isset($_POST['register']) && $event['registration_open']){
 
     $pass = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
-    $check = $conn->prepare("SELECT id FROM teams WHERE team_name=?");
+    $check = $conn->prepare("SELECT id FROM teams WHERE team_name = ?");
     $check->bind_param("s", $team);
     $check->execute();
     $result = $check->get_result();
@@ -23,10 +25,7 @@ if(isset($_POST['register']) && $event['registration_open']){
         $error = "Team Name already exists!";
     } else {
 
-        $stmt = $conn->prepare("
-            INSERT INTO teams (team_name, password, member1, member2, college, score)
-            VALUES (?, ?, ?, ?, ?, 0)
-        ");
+        $stmt = $conn->prepare("INSERT INTO teams (team_name, password, member1, member2, college, score) VALUES (?, ?, ?, ?, ?, 0)");
         $stmt->bind_param("sssss", $team, $pass, $member1, $member2, $college);
 
         if($stmt->execute()){
@@ -57,8 +56,8 @@ if(isset($_POST['register']) && $event['registration_open']){
         <p id="reg-status" style="color:red; text-align:center;"></p>
 
         <?php 
-        if(isset($error)) echo "<p class='error'>$error</p>";
-        if(isset($success)) echo "<p class='success'>$success</p>";
+        if(isset($error)) echo "<p class='error'>" . htmlspecialchars($error, ENT_QUOTES, 'UTF-8') . "</p>";
+        if(isset($success)) echo "<p class='success'>" . htmlspecialchars($success, ENT_QUOTES, 'UTF-8') . "</p>";
         ?>
 
         <?php if($event['registration_open']) { ?>

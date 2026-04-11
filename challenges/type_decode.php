@@ -11,14 +11,83 @@ if (!isset($_SESSION['team_id'])) {
 $challenge_id = 3;
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-<title>Bug Hunter - Engine Debug</title>
-<link rel="stylesheet" href="/bughunter/style.css">
-</head>
-
-<body>
+<style>
+.decode-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px;
+    background: rgba(15, 23, 42, 0.8);
+    border-radius: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+.engine-box {
+    margin-bottom: 20px;
+}
+.engine-box h2 {
+    margin: 0 0 15px 0;
+    font-family: monospace;
+}
+.status-crashed {
+    color: #ef4444;
+}
+.status-stable {
+    color: #22c55e;
+}
+.decode-workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+.decode-editor, .decode-console {
+    background: #0f172a;
+    border-radius: 8px;
+    padding: 20px;
+}
+.code-editor {
+    width: 100%;
+    height: 200px;
+    background: #1e293b;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 6px;
+    color: #e2e8f0;
+    font-family: monospace;
+    font-size: 13px;
+    padding: 10px;
+    resize: vertical;
+}
+.run-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #38bdf8, #22d3ee);
+    color: #0f172a;
+    font-weight: bold;
+    cursor: pointer;
+}
+.console-output {
+    background: #1e293b;
+    border-radius: 6px;
+    padding: 15px;
+    min-height: 150px;
+    font-family: monospace;
+    font-size: 13px;
+    color: #22c55e;
+    margin-top: 10px;
+}
+#statusMessage {
+    margin-top: 15px;
+    padding: 10px;
+    text-align: center;
+}
+@media (max-width: 768px) {
+    .decode-workspace {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 
 <div class="decode-container">
 
@@ -155,6 +224,3 @@ window.location.href="/bughunter/arena.php";
 }
 
 </script>
-
-</body>
-</html>

@@ -1,18 +1,31 @@
 <?php
-session_start();
 include "config.php";
+session_start();
 
+// Security: Check authentication
 if(!isset($_SESSION['team_id'])){
     exit("<div class='access-denied'>Unauthorized</div>");
 }
 
+// Security: Validate and cast inputs
 $team_id = (int)$_SESSION['team_id'];
 $challenge_id = isset($_POST['challenge_id']) ? (int)$_POST['challenge_id'] : 1;
+$token = isset($_POST['token']) ? trim($_POST['token']) : '';
 
-$token = trim($_POST['token'] ?? '');
+// Security: Token from database instead of hardcoded
+$stmt = $conn->prepare("SELECT flag FROM challenges WHERE id = ?");
+$stmt->bind_param("i", $challenge_id);
+$stmt->execute();
+$result = $stmt->get_result()->fetch_assoc();
 
-$correct_token = "markup_residue_2026";
+if(!$result){
+    echo "<div class='access-denied'>Invalid Challenge ❌</div>";
+    exit();
+}
 
+$correct_token = $result['flag'];
+
+// Security: Case-insensitive comparison
 if(strtolower($token) !== strtolower($correct_token)){
     echo "<div class='access-denied'>Invalid Token ❌</div>";
     exit();

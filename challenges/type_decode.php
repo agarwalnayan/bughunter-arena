@@ -12,99 +12,254 @@ $challenge_id = 3;
 ?>
 
 <style>
-.decode-container {
-    max-width: 900px;
+/* Challenge 3: ENGINEERING WORKBENCH - Blue/Cyan Technical */
+.eng-workbench {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+    max-width: 950px;
     margin: 0 auto;
-    padding: 30px;
-    background: rgba(15, 23, 42, 0.8);
-    border-radius: 16px;
-    border: 1px solid rgba(56, 189, 248, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
-.engine-box {
-    margin-bottom: 20px;
+.eng-header {
+    background: #161b22;
+    padding: 12px 20px;
+    border-bottom: 1px solid #30363d;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
-.engine-box h2 {
-    margin: 0 0 15px 0;
+.eng-status-led {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ff4444;
+    box-shadow: 0 0 10px #ff4444;
+    animation: blink-red 1s infinite;
+}
+@keyframes blink-red {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+.eng-status-led.stable {
+    background: #00ff88;
+    box-shadow: 0 0 10px #00ff88;
+    animation: none;
+}
+.eng-title {
+    color: #58a6ff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.eng-badge {
+    margin-left: auto;
+    background: #238636;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.eng-content {
+    padding: 25px;
+}
+.eng-incident {
+    background: rgba(88, 166, 255, 0.08);
+    border: 1px solid #30363d;
+    border-left: 3px solid #58a6ff;
+    padding: 18px 22px;
+    margin-bottom: 25px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #c9d1d9;
+}
+.eng-incident .label {
+    color: #8b949e;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.eng-incident .value {
+    color: #58a6ff;
+}
+.eng-incident .error-code {
+    color: #f85149;
     font-family: monospace;
+    background: rgba(248, 81, 73, 0.1);
+    padding: 2px 6px;
+    border-radius: 3px;
 }
-.status-crashed {
-    color: #ef4444;
-}
-.status-stable {
-    color: #22c55e;
-}
-.decode-workspace {
+.eng-workspace {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
-    margin-top: 20px;
 }
-.decode-editor, .decode-console {
-    background: #0f172a;
-    border-radius: 8px;
-    padding: 20px;
-}
-.code-editor {
-    width: 100%;
-    height: 200px;
-    background: #1e293b;
-    border: 1px solid rgba(56, 189, 248, 0.3);
+.eng-panel {
+    background: #161b22;
+    border: 1px solid #30363d;
     border-radius: 6px;
-    color: #e2e8f0;
-    font-family: monospace;
+    overflow: hidden;
+}
+.eng-panel-header {
+    background: #21262d;
+    padding: 10px 15px;
+    border-bottom: 1px solid #30363d;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.eng-panel-title {
+    color: #c9d1d9;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.eng-dot { width: 10px; height: 10px; border-radius: 50%; }
+.eng-dot.yellow { background: #f0883e; }
+.eng-dot.blue { background: #58a6ff; }
+.eng-code-area {
+    padding: 15px;
+}
+.eng-code-input {
+    width: 100%;
+    height: 220px;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 4px;
+    color: #c9d1d9;
+    font-family: inherit;
     font-size: 13px;
-    padding: 10px;
+    line-height: 1.6;
+    padding: 15px;
     resize: vertical;
 }
-.run-btn {
+.eng-code-input:focus {
+    outline: none;
+    border-color: #58a6ff;
+}
+.eng-console-area {
+    padding: 15px;
+    background: #0d1117;
+    min-height: 220px;
+}
+.eng-console-output {
+    color: #7ee787;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 180px;
+}
+.eng-btn {
     width: 100%;
     margin-top: 15px;
     padding: 12px;
     border: none;
-    border-radius: 8px;
-    background: linear-gradient(90deg, #38bdf8, #22d3ee);
-    color: #0f172a;
-    font-weight: bold;
-    cursor: pointer;
-}
-.console-output {
-    background: #1e293b;
     border-radius: 6px;
-    padding: 15px;
-    min-height: 150px;
-    font-family: monospace;
+    background: #238636;
+    color: #fff;
+    font-family: inherit;
     font-size: 13px;
-    color: #22c55e;
-    margin-top: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.eng-btn:hover {
+    background: #2ea043;
+}
+/* Hints */
+.eng-diagnostics {
+    margin-top: 25px;
+    padding: 20px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+}
+.eng-diag-header {
+    color: #8b949e;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+.eng-hint-btn {
+    background: #21262d;
+    border: 1px solid #30363d;
+    color: #8b949e;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    margin-right: 8px;
+    transition: all 0.2s;
+}
+.eng-hint-btn:hover {
+    background: #30363d;
+    color: #c9d1d9;
+}
+.eng-hint-slot {
+    background: #0d1117;
+    border-left: 3px solid #30363d;
+    padding: 12px 15px;
+    margin: 8px 0;
+    color: #484f58;
+    font-size: 12px;
+    min-height: 20px;
+}
+.eng-hint-slot.revealed {
+    border-left-color: #f0883e;
+    color: #c9d1d9;
+    background: rgba(240, 136, 62, 0.08);
+}
+.eng-penalty {
+    color: #f85149;
+    font-size: 11px;
+    margin-top: 12px;
 }
 #statusMessage {
-    margin-top: 15px;
+    margin-top: 12px;
     padding: 10px;
     text-align: center;
+    font-size: 13px;
 }
 @media (max-width: 768px) {
-    .decode-workspace {
-        grid-template-columns: 1fr;
-    }
+    .eng-workspace { grid-template-columns: 1fr; }
 }
 </style>
 
-<div class="decode-container">
-
-<div class="engine-box">
-
-<h2>=== BUG HUNTER ENGINE v2.3 ===</h2>
-
-<p>Status: <span id="engineStatus" class="status-crashed">CRASHED</span></p>
-
-<div class="decode-workspace">
-
-<!-- EDITOR -->
-
-<div class="decode-editor">
-
-<textarea id="codeEditor" class="code-editor">
-function calculateAverage(scores) {
+<div class="eng-workbench">
+    <div class="eng-header">
+        <div class="eng-status-led" id="engineStatusLed"></div>
+        <span class="eng-title">BUG_HUNTER_ENGINE_v2.3 // MAINTENANCE_MODE</span>
+        <span class="eng-badge">INCIDENT #892</span>
+    </div>
+    
+    <div class="eng-content">
+        <div class="eng-incident">
+            <span class="label">Incident Report //</span> <span class="value">Engine Failure #892</span><br>
+            <span class="label">Status //</span> <span class="error-code">CRASHED</span><br>
+            <span class="label">Assigned To //</span> <span class="value">Sleep-Deprived Intern</span><br><br>
+            
+            <span class="value">"It worked on my machine... I don't understand why it's crashing in production..."</span><br>
+            <span class="label">— Last known commit message</span><br><br>
+            
+            <span class="label">OBJECTIVE //</span> Calculation module has logic errors preventing average computation.<br>
+            <span class="label">SUCCESS_CRITERIA //</span> <span class="value">Console output must read exactly 20</span><br>
+            <span class="label">NOTE //</span> <span class="value">The smallest oversight causes the biggest crashes.</span>
+        </div>
+        
+        <div class="eng-workspace">
+            <!-- CODE EDITOR -->
+            <div class="eng-panel">
+                <div class="eng-panel-header">
+                    <div class="eng-dot yellow"></div>
+                    <span class="eng-panel-title">calculation_module.js</span>
+                </div>
+                <div class="eng-code-area">
+                    <textarea id="codeEditor" class="eng-code-input">function calculateAverage(scores) {
     let total = 0;
 
     for (let i = 0; i <= scores.length; i++) {
@@ -114,39 +269,70 @@ function calculateAverage(scores) {
     return total / scores;
 }
 
-console.log(calculateAverage([10,20,30]));
-</textarea>
-
-<button id="runBtn" class="run-btn">Run Program</button>
-
-<div id="statusMessage"></div>
-
-</div>
-
-
-<!-- CONSOLE -->
-
-<div class="decode-console">
-
-<h3>Console Output</h3>
-
-<div id="consoleOutput" class="console-output"></div>
-
-</div>
-
-</div>
-
-</div>
-
+console.log(calculateAverage([10,20,30]));</textarea>
+                    <button id="runBtn" class="eng-btn">▶ EXECUTE_PATCH</button>
+                    <div id="statusMessage"></div>
+                </div>
+            </div>
+            
+            <!-- CONSOLE -->
+            <div class="eng-panel">
+                <div class="eng-panel-header">
+                    <div class="eng-dot blue"></div>
+                    <span class="eng-panel-title">Runtime_Output</span>
+                </div>
+                <div class="eng-console-area">
+                    <div id="consoleOutput" class="eng-console-output">// Awaiting execution...</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- HINTS -->
+        <div class="eng-diagnostics">
+            <div class="eng-diag-header">// Diagnostic Logs [COST: -10/-20/-30 PTS]</div>
+            <button class="eng-hint-btn" onclick="revealHint(3)">[ACCESS_LOGS]</button>
+            <div class="eng-penalty">// WARNING: Accessing diagnostic logs will deduct engineering points</div>
+            <div id="hintBox" class="eng-hint-slot">[NO LOGS AVAILABLE]</div>
+        </div>
+    </div>
 </div>
 
 <script>
+
+let currentHintLevel = 1;
+
+function revealHint(challengeId){
+    const hintBox = document.getElementById('hintBox');
+    if(hintBox.classList.contains('revealed')){
+        hintBox.style.display = hintBox.style.display === 'none' ? 'block' : 'none';
+        return;
+    }
+    if(!confirm('Accessing diagnostic logs will deduct ' + (currentHintLevel * 10) + ' points. Continue?')){
+        return;
+    }
+    fetch('reveal_hint.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'challenge_id=' + challengeId + '&hint_level=' + currentHintLevel
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.error){ alert(data.error); return; }
+        hintBox.textContent = data.hint;
+        hintBox.classList.add('revealed');
+        hintBox.style.display = 'block';
+        currentHintLevel++;
+        if(data.penalty > 0 && !data.already_revealed){
+            console.log('Log accessed. ' + data.penalty + ' points deducted.');
+        }
+    });
+}
 
 document.getElementById("runBtn").addEventListener("click", function () {
 
     const code = document.getElementById("codeEditor").value;
     const consoleDiv = document.getElementById("consoleOutput");
-    const engineStatus = document.getElementById("engineStatus");
+    const engineStatus = document.getElementById("engineStatusLed");
     const statusMsg = document.getElementById("statusMessage");
 
     consoleDiv.innerHTML = "";
@@ -165,8 +351,7 @@ return consoleOutput[0];
 
         if (!isNaN(result) && parseFloat(result) === 20) {
 
-            engineStatus.textContent="STABLE";
-            engineStatus.style.color="#00ff88";
+            engineStatus.classList.add('stable');
 
             consoleDiv.innerHTML="Program Output: "+result;
 

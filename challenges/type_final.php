@@ -6,184 +6,296 @@ if(!isset($challenge_id)){
 ?>
 
 <style>
-#c6_container {
-    text-align: left;
+/* Challenge 6: MATRIX CORE - Green on Black */
+.core-system {
+    background: #000;
+    border: 2px solid #003300;
+    font-family: 'Courier New', monospace;
+    max-width: 950px;
+    margin: 0 auto;
 }
-#c6_boot {
-    background: #0f172a;
-    padding: 40px;
-    border-radius: 10px;
-    font-family: monospace;
-    font-size: 14px;
-    color: #22d3ee;
-    text-align: center;
-}
-#c6_boot pre {
-    margin: 0;
-}
-.c6_hidden {
-    display: none !important;
-}
-#c6_main {
-    text-align: left;
-}
-#c6_status {
-    margin-bottom: 15px;
-    padding: 10px 15px;
-    background: #0f172a;
-    border-radius: 6px;
-    font-family: monospace;
-    border: 1px solid #1e293b;
-}
-#c6_title {
-    margin: 0 0 20px 0;
-    text-align: center;
-    font-size: 24px;
-}
-.c6_layout {
+.core-header {
+    background: #001100;
+    padding: 20px 30px;
+    border-bottom: 2px solid #00ff41;
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     gap: 20px;
 }
-.c6_left {
+.core-indicator {
+    width: 16px;
+    height: 16px;
+    background: #00ff41;
+    animation: blink-core 1s infinite;
+    box-shadow: 0 0 10px #00ff41;
+}
+@keyframes blink-core {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+.core-title {
+    color: #00ff41;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+.core-id {
+    margin-left: auto;
+    color: #008f11;
+    font-size: 11px;
+    border: 1px solid #008f11;
+    padding: 4px 12px;
+    letter-spacing: 1px;
+}
+.core-content {
+    padding: 30px;
+    background: #000;
+}
+.core-alert {
+    background: #000;
+    border: 1px solid #008f11;
+    border-left: 4px solid #00ff41;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #00ff41;
+}
+.core-alert .label {
+    color: #008f11;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.core-alert .value {
+    color: #00ff41;
+    font-weight: bold;
+}
+.core-alert .code {
+    color: #00ff41;
+    font-family: monospace;
+    background: #001100;
+    padding: 2px 6px;
+}
+.core-alert .quote {
+    color: #008f11;
+    font-style: italic;
+}
+.core-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+.core-panel {
     flex: 1;
-    min-width: 280px;
+    min-width: 300px;
+    background: #000;
+    border: 1px solid #003300;
 }
-.c6_codepanel {
-    flex: 1;
-    min-width: 280px;
+.core-panel-header {
+    background: #001100;
+    padding: 15px 20px;
+    border-bottom: 1px solid #003300;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
-.c6_memory, .c6_terminal {
-    background: #0f172a;
-    border-radius: 8px;
-    padding: 15px;
-    margin-bottom: 15px;
-    border: 1px solid #1e293b;
-}
-.c6_codepanel {
-    background: #0f172a;
-    border-radius: 8px;
-    padding: 15px;
-    border: 1px solid #1e293b;
-}
-.c6_memory h3, .c6_terminal h3, .c6_codepanel h3 {
-    margin-top: 0;
-    margin-bottom: 15px;
-    font-size: 16px;
-    color: #38bdf8;
-}
-.c6_memory label {
-    display: block;
-    margin-bottom: 5px;
-    color: #94a3b8;
+.core-panel-title {
+    color: #00ff41;
     font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
-.c6_memory input {
+.core-dot { width: 10px; height: 10px; background: #00ff41; box-shadow: 0 0 5px #00ff41; }
+.core-section {
+    padding: 20px;
+}
+.core-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #008f11;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.core-input {
     width: 100%;
-    padding: 8px 10px;
-    margin-bottom: 12px;
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 6px;
-    color: white;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    background: #001100;
+    border: 1px solid #003300;
+    color: #00ff41;
+    font-family: inherit;
+    font-size: 13px;
     box-sizing: border-box;
 }
-.c6_terminal button {
-    padding: 8px 16px;
-    margin-right: 8px;
-    margin-bottom: 8px;
-    border: none;
-    border-radius: 6px;
-    background: linear-gradient(90deg, #38bdf8, #22d3ee);
-    color: #0f172a;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 13px;
+.core-input:focus {
+    outline: none;
+    border-color: #00ff41;
 }
-#c6_output {
-    background: #1e293b;
-    padding: 12px;
-    border-radius: 6px;
-    min-height: 80px;
-    font-family: monospace;
-    font-size: 12px;
-    margin-bottom: 15px;
-    white-space: pre-wrap;
-    border: 1px solid #334155;
-}
-#c6_code {
+.core-code {
     width: 100%;
-    min-height: 180px;
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 6px;
-    color: #e2e8f0;
-    font-family: monospace;
+    min-height: 220px;
+    background: #001100;
+    border: 1px solid #003300;
+    color: #00ff41;
+    font-family: inherit;
     font-size: 12px;
-    padding: 12px;
+    line-height: 1.6;
+    padding: 20px;
     resize: vertical;
     box-sizing: border-box;
 }
+.core-output {
+    background: #001100;
+    color: #00ff41;
+    border: 1px solid #003300;
+    padding: 20px;
+    font-size: 12px;
+    min-height: 100px;
+    white-space: pre-wrap;
+    margin-bottom: 15px;
+}
+.core-btn {
+    background: #003300;
+    border: 1px solid #00ff41;
+    color: #00ff41;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: all 0.2s;
+}
+.core-btn:hover {
+    background: #00ff41;
+    color: #000;
+}
+.core-btn.secondary {
+    background: transparent;
+    color: #008f11;
+    border: 1px solid #008f11;
+}
+.core-btn.secondary:hover {
+    background: #008f11;
+    color: #000;
+}
+/* Hints - Single button */
+.core-diagnostics {
+    margin-top: 30px;
+    padding: 25px;
+    background: #001100;
+    border: 1px solid #003300;
+    text-align: center;
+}
+.core-diag-header {
+    color: #008f11;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+.core-hint-btn {
+    background: transparent;
+    border: 1px solid #008f11;
+    color: #008f11;
+    padding: 10px 30px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.core-hint-btn:hover {
+    background: #00ff41;
+    border-color: #00ff41;
+    color: #000;
+}
+.core-hint-display {
+    margin-top: 15px;
+    padding: 15px 20px;
+    background: #000;
+    border-left: 3px solid #003300;
+    color: #003300;
+    font-size: 12px;
+    min-height: 40px;
+}
+.core-hint-display.revealed {
+    border-left-color: #00ff41;
+    color: #00ff41;
+}
+.core-penalty {
+    color: #008f11;
+    font-size: 11px;
+    margin-top: 15px;
+}
+@media (max-width: 768px) {
+    .core-grid { flex-direction: column; }
+}
 </style>
 
-<div id="c6_container">
-
-<!-- BOOT -->
-<div id="c6_boot">
-<pre>
-Initializing Kernel...
-Loading Memory...
-Entering Debug Mode...
-</pre>
-</div>
-
-<!-- MAIN -->
-<div id="c6_main" class="c6_hidden">
-
-    <div id="c6_status">
-        STATUS: <span id="c6_status_text">DEBUG MODE</span>
+<div class="core-system">
+    <div class="core-header">
+        <div class="core-indicator"></div>
+        <span class="core-title">System Core // Debug Mode</span>
+        <span class="core-id">REV: 6.0.1</span>
     </div>
-
-    <h2 id="c6_title">⚙ SYSTEM CORE</h2>
-
-    <div class="c6_layout">
-
-        <!-- LEFT -->
-        <div class="c6_left">
-
-            <!-- MEMORY -->
-            <div class="c6_memory">
-                <h3>Memory</h3>
-
-                <label>user_level</label>
-                <input type="number" id="c6_user_level" value="1">
-
-                <label>integrity</label>
-                <input type="number" id="c6_integrity" value="95">
-
-                <label>checksum</label>
-                <input type="number" id="c6_checksum" value="0">
-            </div>
-
-            <!-- TERMINAL -->
-            <div class="c6_terminal">
-                <h3>Execution</h3>
-
-                <div id="c6_output">[ SYSTEM READY ]</div>
-
-                <button onclick="c6_runSystem()">▶ Execute</button>
-                <br><br>
-                <button onclick="location.reload()">⟲ Reset</button>
-            </div>
-
+    
+    <div class="core-content">
+        <div class="core-alert">
+            <span class="label">Status //</span> <span class="value">CRITICAL BREACH IMMINENT</span><br>
+            <span class="label">Target //</span> <span class="value">Authentication Core (C Runtime)</span><br>
+            <span class="label">Vulnerability //</span> <span class="code">Single Character Flaw</span><br><br>
+            
+            <span class="quote">"The difference between assignment and comparison is the difference between a locked door and an open gate..."</span><br>
+            <span class="label">— Kernel Developer Log Entry #0x1A</span><br><br>
+            
+            <span class="label">OBJECTIVE //</span> Exploit the validation flaw to gain ROOT ACCESS.<br>
+            <span class="label">GUARDS //</span> <span class="value">user_level | integrity | checksum</span><br>
+            <span class="label">NOTE //</span> <span class="value">The smallest oversight creates the grandest opportunities.</span>
         </div>
-
-        <!-- RIGHT -->
-        <div class="c6_codepanel">
-            <h3>Core File (C)</h3>
-
-<textarea id="c6_code">
-int user_level = 1;
+        
+        <div class="core-grid">
+            <!-- MEMORY PANEL -->
+            <div class="core-panel">
+                <div class="core-panel-header">
+                    <div class="core-dot"></div>
+                    <span class="core-panel-title">Memory Registers</span>
+                </div>
+                <div class="core-section">
+                    <label class="core-label">user_level [INTEGER]</label>
+                    <input type="number" id="c6_user_level" class="core-input" value="1">
+                    
+                    <label class="core-label">integrity [INTEGER]</label>
+                    <input type="number" id="c6_integrity" class="core-input" value="95">
+                    
+                    <label class="core-label">checksum [INTEGER]</label>
+                    <input type="number" id="c6_checksum" class="core-input" value="0">
+                </div>
+                
+                <div class="core-panel-header">
+                    <div class="core-dot white"></div>
+                    <span class="core-panel-title">Execution Console</span>
+                </div>
+                <div class="core-section">
+                    <div id="c6_output" class="core-output">[ SYSTEM READY ]</div>
+                    <button onclick="c6_runSystem()" class="core-btn">[ EXECUTE ]</button>
+                    <button onclick="location.reload()" class="core-btn secondary">[ RESET ]</button>
+                </div>
+            </div>
+            
+            <!-- CODE PANEL -->
+            <div class="core-panel">
+                <div class="core-panel-header">
+                    <div class="core-dot"></div>
+                    <span class="core-panel-title">Core Source (C)</span>
+                </div>
+                <div class="core-section">
+                    <textarea id="c6_code" class="core-code">int user_level = 1;
 int integrity = 95;
 int checksum = 0;
 
@@ -205,22 +317,53 @@ int validate_access(){
     }
 
     return 1;
-}
-</textarea>
+}</textarea>
+                </div>
+            </div>
         </div>
-
+        
+        <!-- HINTS - Single Button -->
+        <div class="core-diagnostics">
+            <div class="core-diag-header">// System Analysis [COST: -10/-20/-30 PTS]</div>
+            <button class="core-hint-btn" onclick="revealHint(6)">[ REQUEST ANALYSIS ]</button>
+            <div class="core-penalty">// WARNING: Analysis consumes computational resources</div>
+            <div id="hintBox" class="core-hint-display">[ NO DATA ]</div>
+        </div>
     </div>
-
 </div>
 
 <script>
 
-// BOOT TRANSITION
-setTimeout(() => {
-    document.getElementById("c6_boot").style.display = "none";
-    document.getElementById("c6_main").classList.remove("c6_hidden");
-}, 1500);
+let currentHintLevel = 1;
 
+function revealHint(challengeId){
+    const hintBox = document.getElementById('hintBox');
+    if(hintBox.classList.contains('revealed')){
+        hintBox.style.display = hintBox.style.display === 'none' ? 'block' : 'none';
+        return;
+    }
+    if(!confirm('System analysis will consume ' + (currentHintLevel * 10) + ' computational resources. Continue?')){
+        return;
+    }
+    fetch('reveal_hint.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'challenge_id=' + challengeId + '&hint_level=' + currentHintLevel
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.error){ alert(data.error); return; }
+        hintBox.textContent = '[ANALYSIS_' + currentHintLevel + '] ' + data.hint;
+        hintBox.classList.add('revealed');
+        hintBox.style.display = 'block';
+        currentHintLevel++;
+        if(data.penalty > 0 && !data.already_revealed){
+            console.log('Analysis complete. ' + data.penalty + ' resources consumed.');
+        }
+    });
+}
+
+// Boot sequence complete immediately for core system
 
 // TYPE EFFECT
 function c6_type(text, element) {

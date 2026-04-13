@@ -165,7 +165,68 @@ $challenge_id = 1;
     padding: 10px;
     border-radius: 3px;
 }
+
+/* Challenge Status Bar - Green Theme */
+.challenge-status-bar {
+    background: linear-gradient(135deg, #0a0f0a 0%, #0d1f0d 100%);
+    border: 1px solid #00ff41;
+    border-radius: 6px;
+    padding: 12px 20px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Courier New', monospace;
+    max-width: 800px;
+    margin: 0 auto 15px;
+}
+.challenge-status-bar .timer {
+    color: #00ff41;
+    font-size: 14px;
+    font-weight: bold;
+}
+.challenge-status-bar .links a {
+    color: #00ff41;
+    text-decoration: none;
+    font-size: 12px;
+    margin-left: 20px;
+    border: 1px solid #00ff41;
+    padding: 4px 12px;
+    border-radius: 3px;
+    transition: all 0.3s;
+}
+.challenge-status-bar .links a:hover {
+    background: #00ff41;
+    color: #000;
+}
 </style>
+
+<!-- Challenge Status Bar -->
+<div class="challenge-status-bar">
+    <div class="timer">⏱ <span id="challengeTimer">Loading...</span></div>
+    <div class="links">
+        <a href="leaderboard.php">🏆 Leaderboard</a>
+        <a href="arena.php">← Back to Arena</a>
+    </div>
+</div>
+
+<!-- Timer Script -->
+<script>
+var endTime = <?php echo time() * 1000; ?>;
+function updateChallengeTimer() {
+    var now = new Date().getTime();
+    var distance = endTime - now;
+    if (distance <= 0) {
+        document.getElementById("challengeTimer").innerHTML = "Time Up!";
+        return;
+    }
+    var hours = Math.floor(distance / (1000 * 60 * 60));
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    document.getElementById("challengeTimer").innerHTML = hours + "h " + minutes + "m " + seconds + "s";
+}
+setInterval(updateChallengeTimer, 1000);
+</script>
 
 <div class="re-terminal">
     <div class="re-header">

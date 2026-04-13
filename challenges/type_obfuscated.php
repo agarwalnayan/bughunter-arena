@@ -510,13 +510,13 @@ if(isset($_POST['final'])){
     border: 1px solid #ff0055;
     border-radius: 4px;
     padding: 10px 20px;
-    margin-bottom: 10px;
+    margin: 10px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-family: 'Courier New', monospace;
-    grid-column: 1 / -1;
-    grid-row: 1;
+    position: relative;
+    z-index: 100;
 }
 .challenge-status-bar .timer {
     color: #ff0055;

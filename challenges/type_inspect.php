@@ -331,24 +331,11 @@ function validateInspect(){
     .then(res=>res.text())
     .then(data=>{
         document.getElementById("inspectResult").innerHTML=data;
+        // Auto-redirect to arena on success
+        if(data.includes("Trace Confirmed") || data.includes("Already Solved")){
+            setTimeout(() => { window.location.href = "arena.php"; }, 1500);
+        }
     });
-
-fetch("validate_inspect.php",{
-
-method:"POST",
-
-headers:{
-"Content-Type":"application/x-www-form-urlencoded"
-},
-
-body:"token="+encodeURIComponent(token)+"&challenge_id="+challengeId
-
-})
-.then(res=>res.text())
-.then(data=>{
-document.getElementById("inspectResult").innerHTML=data;
-});
-
 }
 
 </script>

@@ -447,18 +447,8 @@ setInterval(updateChallengeTimer, 1000);
                 <div class="service-header">
                     <div class="service-icon">◈</div>
                     <div>
-                        <div class="service-name">auth-decoder</div>
-                        <div class="service-meta">v2.4.1 • 3 restarts</div>
-                    </div>
-                </div>
-                <span class="service-status status-degraded">Degraded</span>
-            </div>
-            <div class="service-card" draggable="true">
-                <div class="service-header">
-                    <div class="service-icon">◈</div>
-                    <div>
-                        <div class="service-name">string-reverser</div>
-                        <div class="service-meta">v1.8.2 • CrashLoop</div>
+                        <div class="service-name">xor-processor</div>
+                        <div class="service-meta">v1.5.3 • Idle</div>
                     </div>
                 </div>
                 <span class="service-status status-offline">Offline</span>
@@ -477,16 +467,6 @@ setInterval(updateChallengeTimer, 1000);
                 <div class="service-header">
                     <div class="service-icon">◈</div>
                     <div>
-                        <div class="service-name">validator-svc</div>
-                        <div class="service-meta">v3.1.4 • Running</div>
-                    </div>
-                </div>
-                <span class="service-status status-degraded">Waiting</span>
-            </div>
-            <div class="service-card" draggable="true">
-                <div class="service-header">
-                    <div class="service-icon">◈</div>
-                    <div>
                         <div class="service-name">hash-compare</div>
                         <div class="service-meta">v2.0.1 • Waiting</div>
                     </div>
@@ -497,8 +477,28 @@ setInterval(updateChallengeTimer, 1000);
                 <div class="service-header">
                     <div class="service-icon">◈</div>
                     <div>
-                        <div class="service-name">xor-processor</div>
-                        <div class="service-meta">v1.5.3 • Idle</div>
+                        <div class="service-name">auth-decoder</div>
+                        <div class="service-meta">v2.4.1 • 3 restarts</div>
+                    </div>
+                </div>
+                <span class="service-status status-degraded">Degraded</span>
+            </div>
+            <div class="service-card" draggable="true">
+                <div class="service-header">
+                    <div class="service-icon">◈</div>
+                    <div>
+                        <div class="service-name">validator-svc</div>
+                        <div class="service-meta">v3.1.4 • Running</div>
+                    </div>
+                </div>
+                <span class="service-status status-degraded">Waiting</span>
+            </div>
+            <div class="service-card" draggable="true">
+                <div class="service-header">
+                    <div class="service-icon">◈</div>
+                    <div>
+                        <div class="service-name">string-reverser</div>
+                        <div class="service-meta">v1.8.2 • CrashLoop</div>
                     </div>
                 </div>
                 <span class="service-status status-offline">Offline</span>

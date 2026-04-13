@@ -269,6 +269,8 @@ function checkAccess(){
         .then(res=>res.text())
         .then(data=>{
             document.getElementById("portalResult").innerHTML="<span class='portal-success'>ACCESS GRANTED</span>";
+            // Auto-redirect to arena on success
+            setTimeout(() => { window.location.href = "arena.php"; }, 1500);
         });
     } else {
         document.getElementById("portalResult").innerHTML = "<span class='portal-error'>AUTHENTICATION FAILED</span>";

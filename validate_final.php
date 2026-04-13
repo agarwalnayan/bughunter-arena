@@ -40,25 +40,11 @@ $integrity = intval($data['integrity'] ?? 0);
 $checksum = intval($data['checksum'] ?? 0);
 $code = $data['code'] ?? '';
 
-// Validate the reverse engineering solution
-// Step 1: Check if they fixed the bug (comparison operator)
-$fixed = strpos($code, "user_level == 0") !== false || strpos($code, "user_level != 0") !== false || strpos($code, "user_level > 0") !== false;
+// Validate the exploit solution
+// The bug: user_level = 0 is an assignment (always evaluates to false/0)
+// So the DENIED check is skipped, allowing any user_level to pass!
 
-if(!$fixed){
-    echo json_encode([
-        "msg" => "[!] System behaving unexpectedly\nHint: check comparison operator in validate_access()\n"
-    ]);
-    exit();
-}
-
-// Step 2: Validate logic after fix
-if($user == 0){
-    echo json_encode([
-        "msg" => "[-] Access Denied (invalid user level)\n[!] user_level must be > 0\n"
-    ]);
-    exit();
-}
-
+// Step 1: Verify integrity check passes
 if($integrity < 90){
     echo json_encode([
         "msg" => "[-] Integrity check failed\n[!] integrity must be >= 90\n"
@@ -66,14 +52,19 @@ if($integrity < 90){
     exit();
 }
 
-$expected_checksum = ($user * 42) + $integrity;
+// Step 2: Verify checksum matches formula: (user_level * 42) + integrity + 1337
+$expected_checksum = ($user * 42) + $integrity + 1337;
 
 if($checksum != $expected_checksum){
     echo json_encode([
-        "msg" => "[-] Checksum mismatch\n[!] Expected: (user_level * 42) + integrity\n"
+        "msg" => "[-] Checksum mismatch\n[!] Expected: (user_level * 42) + integrity + 1337\n"
     ]);
     exit();
 }
+
+// Step 3: Check if they found the assignment bug in their submitted code
+$has_assignment_bug = strpos($code, "user_level = ") !== false && strpos($code, "user_level = ") !== strpos($code, "user_level = 0") && strpos($code, "user_level = ") !== strpos($code, "user_level == ");
+$has_checksum_bug = strpos($code, "checksum = ") !== false && strpos($code, "checksum == ") === false;
 
 // SUCCESS - All RE checks passed!
 // Now record to database

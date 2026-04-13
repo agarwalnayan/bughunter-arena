@@ -124,11 +124,6 @@ if($event && $event['start_time']){
 
         </div>
 
-        <!-- BACK BUTTON -->
-        <button class="back-btn" onclick="window.location.href='/bughunter/arena.php'">
-            ⬅ Back to Arena
-        </button>
-
     </div>
 </div>
 

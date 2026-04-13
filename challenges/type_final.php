@@ -4,6 +4,16 @@
 
 <style>
 /* Challenge 6: MATRIX CORE - Green on Black */
+/* Override challenge wrapper constraints */
+.challenge-terminal {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+.challenge-page-card {
+    max-height: none !important;
+    height: auto !important;
+}
 .core-system {
     background: #000;
     border: 2px solid #003300;
@@ -134,16 +144,18 @@
 }
 .core-code {
     width: 100%;
-    min-height: 220px;
+    min-height: 700px;
+    height: auto;
     background: #001100;
     border: 1px solid #003300;
     color: #00ff41;
     font-family: inherit;
-    font-size: 12px;
-    line-height: 1.6;
-    padding: 20px;
-    resize: vertical;
+    font-size: 10px;
+    line-height: 1.4;
+    padding: 15px;
+    resize: none;
     box-sizing: border-box;
+    overflow: visible;
 }
 .core-output {
     background: #001100;
@@ -230,6 +242,65 @@
     font-size: 11px;
     margin-top: 15px;
 }
+
+/* Congratulation Banner */
+.congrats-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #001100 0%, #003300 100%);
+    border: 3px solid #00ff41;
+    border-radius: 10px;
+    padding: 40px 60px;
+    text-align: center;
+    z-index: 9999;
+    box-shadow: 0 0 50px #00ff41, 0 0 100px rgba(0,255,65,0.3);
+    animation: congratsPulse 1s ease-in-out infinite;
+    display: none;
+}
+.congrats-banner.show {
+    display: block;
+}
+@keyframes congratsPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.02); }
+}
+.congrats-title {
+    color: #00ff41;
+    font-size: 32px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px #00ff41;
+}
+.congrats-subtitle {
+    color: #008f11;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+.congrats-flag {
+    background: #001100;
+    border: 1px solid #00ff41;
+    color: #00ff41;
+    padding: 15px 25px;
+    font-family: monospace;
+    font-size: 18px;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+.congrats-points {
+    color: #00ff41;
+    font-size: 24px;
+    font-weight: bold;
+}
+.congrats-redirect {
+    color: #008f11;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
 @media (max-width: 768px) {
     .core-grid { flex-direction: column; }
 }
@@ -309,11 +380,14 @@ setInterval(updateChallengeTimer, 1000);
             <span class="label">Target //</span> <span class="value">Authentication Core (C Runtime)</span><br>
             <span class="label">Vulnerability //</span> <span class="code">Single Character Flaw</span><br><br>
             
-            <span class="quote">"The difference between assignment and comparison is the difference between a locked door and an open gate..."</span><br>
+            <span class="quote">"The difference between assignment and comparison is the difference between a locked door and an open gate... One symbol decides your fate."</span><br>
             <span class="label">— Kernel Developer Log Entry #0x1A</span><br><br>
             
             <span class="label">OBJECTIVE //</span> Exploit the validation flaw to gain ROOT ACCESS.<br>
             <span class="label">GUARDS //</span> <span class="value">user_level | integrity | checksum</span><br>
+            <span class="label">HINT 1 //</span> <span class="value">In C, `=` sets a value, `==` compares values. One letter changes everything.</span><br>
+            <span class="label">HINT 2 //</span> <span class="value">If a banned check always fails, no one gets banned.</span><br>
+            <span class="label">HINT 3 //</span> <span class="value">checksum = (user_level × 42) + integrity + 1337</span><br>
             <span class="label">NOTE //</span> <span class="value">The smallest oversight creates the grandest opportunities.</span>
         </div>
         
@@ -353,28 +427,42 @@ setInterval(updateChallengeTimer, 1000);
                     <span class="core-panel-title">Core Source (C)</span>
                 </div>
                 <div class="core-section">
-                    <textarea id="c6_code" class="core-code">int user_level = 1;
+                    <textarea id="c6_code" class="core-code">// Core Authentication Module v6.0.1
+// Security Level: CRITICAL
+
+#define DENIED 0
+#define GRANTED 1
+#define MAGIC 1337
+#define ADMIN_UID 0
+
+int user_level = 1;
 int integrity = 95;
 int checksum = 0;
 
-int calculate_checksum(int level, int integrity){
-    return level * 42 + integrity;
-}
-
-int validate_access(){
-    if(user_level = 0){
-        return 0;
+// Validate user credentials
+int check_access(){
+    int result = DENIED;
+    
+    if(user_level = ADMIN_UID){  
+        result = DENIED;
+        return result;
     }
-
-    if(integrity < 90){
-        return 0;
+ 
+    if(integrity < 90){  
+        return DENIED;
     }
-
-    if(checksum != calculate_checksum(user_level, integrity)){
-        return 0;
+    
+    if(user_level > 100 && integrity < 50){
+        return DENIED;
     }
-
-    return 1;
+    
+    int expected = (user_level * 42) + integrity + MAGIC;
+    
+    if(checksum = expected){  
+        result = GRANTED;
+    }
+    
+    return result;
 }</textarea>
                 </div>
             </div>
@@ -388,6 +476,15 @@ int validate_access(){
             <div id="hintBox" class="core-hint-display">[ NO DATA ]</div>
         </div>
     </div>
+</div>
+
+<!-- Congratulation Banner -->
+<div class="congrats-banner" id="congratsBanner">
+    <div class="congrats-title">CONGRATULATIONS!</div>
+    <div class="congrats-subtitle">You have successfully exploited the vulnerability!</div>
+    <div class="congrats-flag">ROOT ACCESS GRANTED</div>
+    <div class="congrats-points">+100 POINTS</div>
+    <div class="congrats-redirect">Redirecting to Arena...</div>
 </div>
 
 <script>
@@ -463,13 +560,27 @@ function c6_runSystem(){
         .then(res => {
 
             if(res.msg.includes("ROOT ACCESS")){
-                document.getElementById("c6_status_text").innerHTML = "ROOT ACCESS";
+                c6_type(res.msg, output);
+                
+                // Show congratulation banner
+                showCongratsBanner(res.msg);
+                
+                // Auto-redirect to arena after delay
+                setTimeout(() => { window.location.href = "arena.php"; }, 4000);
+            } else {
+                c6_type(res.msg, output);
             }
-
-            c6_type(res.msg, output);
         });
 
     }, 500);
+}
+
+function showCongratsBanner(msg) {
+    const congratsBanner = document.getElementById('congratsBanner');
+    congratsBanner.classList.add('show');
+    setTimeout(() => {
+        congratsBanner.classList.remove('show');
+    }, 4000);
 }
 
 </script>

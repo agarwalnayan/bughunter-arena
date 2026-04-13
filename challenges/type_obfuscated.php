@@ -148,9 +148,9 @@ if(isset($_POST['final'])){
 .stat { display: flex; align-items: center; gap: 8px; }
 .stat-value { color: #00ff88; }
 
-/* Main Content - Fixed height (40px header + 32px bottom = 72px) */
+/* Main Content - Fixed height (40px header + 32px status bar + 32px bottom = 104px) */
 .breach-main {
-    height: calc(100vh - 72px);
+    height: calc(100vh - 104px);
     display: flex;
     padding: 8px 12px;
     gap: 8px;
@@ -507,16 +507,14 @@ if(isset($_POST['final'])){
 /* Challenge Status Bar - Pink/Magenta Theme */
 .challenge-status-bar {
     background: linear-gradient(135deg, #1a0a12 0%, #1a0a1a 100%);
-    border: 1px solid #ff0055;
-    border-radius: 4px;
-    padding: 10px 20px;
-    margin: 10px 20px;
+    border-bottom: 1px solid #ff0055;
+    padding: 8px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-family: 'Courier New', monospace;
-    position: relative;
-    z-index: 100;
+    flex-shrink: 0;
+    height: 32px;
 }
 .challenge-status-bar .timer {
     color: #ff0055;
@@ -539,34 +537,33 @@ if(isset($_POST['final'])){
 }
 </style>
 
-<!-- Challenge Status Bar -->
-<div class="challenge-status-bar">
-    <div class="timer">⏱ <span id="challengeTimer">Loading...</span></div>
-    <div class="links">
-        <a href="leaderboard.php">🏆 Leaderboard</a>
-        <a href="arena.php">← Arena</a>
-    </div>
-</div>
-
-<!-- Timer Script -->
-<script>
-var endTime = <?php echo $end_time * 1000; ?>;
-function updateChallengeTimer() {
-    var now = new Date().getTime();
-    var distance = endTime - now;
-    if (distance <= 0) {
-        document.getElementById("challengeTimer").innerHTML = "Time Up!";
-        return;
-    }
-    var hours = Math.floor(distance / (1000 * 60 * 60));
-    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-    document.getElementById("challengeTimer").innerHTML = hours + "h " + minutes + "m " + seconds + "s";
-}
-setInterval(updateChallengeTimer, 1000);
-</script>
-
 <div class="breach-fullscreen">
+    <!-- Challenge Status Bar -->
+    <div class="challenge-status-bar">
+        <div class="timer">⏱ <span id="challengeTimer">Loading...</span></div>
+        <div class="links">
+            <a href="leaderboard.php">🏆 Leaderboard</a>
+            <a href="arena.php">← Arena</a>
+        </div>
+    </div>
+
+    <!-- Timer Script -->
+    <script>
+    var endTime = <?php echo $end_time * 1000; ?>;
+    function updateChallengeTimer() {
+        var now = new Date().getTime();
+        var distance = endTime - now;
+        if (distance <= 0) {
+            document.getElementById("challengeTimer").innerHTML = "Time Up!";
+            return;
+        }
+        var hours = Math.floor(distance / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        document.getElementById("challengeTimer").innerHTML = hours + "h " + minutes + "m " + seconds + "s";
+    }
+    setInterval(updateChallengeTimer, 1000);
+    </script>
     <div class="breach-top">
         <div class="breach-logo">◉ SYSTEM BREACH ◉</div>
         <div class="breach-stats">

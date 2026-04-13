@@ -59,6 +59,18 @@ if($result->num_rows == 0){
 }
 
 $row = $result->fetch_assoc();
+
+// Calculate event end time for timer
+$stmt2 = $conn->prepare("SELECT start_time, duration_minutes FROM event_control WHERE id=1");
+$stmt2->execute();
+$event = $stmt2->get_result()->fetch_assoc();
+$end_time = 0;
+if($event && $event['start_time']){
+    $start = strtotime($event['start_time']);
+    $duration = (int)($event['duration_minutes'] ?? 120) * 60;
+    $end_time = $start + $duration;
+}
+
 ?>
 
 <!DOCTYPE html>

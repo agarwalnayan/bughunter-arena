@@ -1,18 +1,5 @@
 <?php
-// Challenge 5: THE BREACH - Full Screen Interactive Hacking
-include 'config.php';
-
-// Calculate event end time
-$stmt = $conn->prepare("SELECT start_time, duration_minutes FROM event_control WHERE id=1");
-$stmt->execute();
-$event = $stmt->get_result()->fetch_assoc();
-$end_time = 0;
-if($event && $event['start_time']){
-    $start = strtotime($event['start_time']);
-    $duration = (int)($event['duration_minutes'] ?? 120) * 60;
-    $end_time = $start + $duration;
-}
-
+// Challenge 5: THE BREACH - included by challenge.php which provides $end_time
 setcookie('x7_session', 'C00K_2', time() + 3600, '/');
 
 if(isset($_GET['network'])){

@@ -1,3 +1,18 @@
+<?php
+include 'config.php';
+
+// Calculate event end time
+$stmt = $conn->prepare("SELECT start_time, duration_minutes FROM event_control WHERE id=1");
+$stmt->execute();
+$event = $stmt->get_result()->fetch_assoc();
+$end_time = 0;
+if($event && $event['start_time']){
+    $start = strtotime($event['start_time']);
+    $duration = (int)($event['duration_minutes'] ?? 120) * 60;
+    $end_time = $start + $duration;
+}
+?>
+
 <style>
 /* Challenge 2: ADMIN PORTAL - Clean Login Interface */
 .portal-container {
@@ -169,7 +184,7 @@
 
 <!-- Timer Script -->
 <script>
-var endTime = <?php echo time() * 1000; ?>;
+var endTime = <?php echo $end_time * 1000; ?>;
 function updateChallengeTimer() {
     var now = new Date().getTime();
     var distance = endTime - now;

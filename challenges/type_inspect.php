@@ -225,8 +225,10 @@ $challenge_id = 1;
     </div>
 </div>
 
+<!-- FRAGMENT: markup_residue_2026 - Exposed in client-side markup -->
 <script>
-console.log("%c[System Trace] Fragment recovered: markup_residue_2026","color:#22d3ee");
+console.log("%c[CRITICAL] FRAGMENT EXPOSED: markup_residue_2026","background:#ff0000;color:#fff;font-size:14px;font-weight:bold;padding:4px;");
+console.warn("FRAGMENT LEAKED: markup_residue_2026");
 
 let currentHintLevel = 1;
 

@@ -370,7 +370,7 @@ if(isset($_POST['final'])){
 }
 
 .verify-box {
-    margin-top: auto;
+    margin-top: 8px;
     padding-top: 12px;
 }
 
@@ -544,7 +544,7 @@ if(isset($_POST['final'])){
                     <div class="node-icon">◉</div>
                     <div class="node-info">
                         <h4>Layer 0x03</h4>
-                        <p>Runtime access required</p>
+                        <p>Execute runtime functions in console</p>
                     </div>
                     <div class="node-status" id="status3">🔒</div>
                 </div>
@@ -598,8 +598,13 @@ if(isset($_POST['final'])){
                 <button class="verify-btn" id="verifyBtn" onclick="verifyFragment()">AUTHENTICATE</button>
             </div>
             
+            <div style="margin-top: 12px; text-align: center;">
+                <a href="arena.php" style="display: inline-block; background: linear-gradient(135deg, #ff0055 0%, #cc0044 100%); color: #fff; font-size: 12px; text-decoration: none; letter-spacing: 1px; padding: 8px 16px; border-radius: 4px; border: 1px solid #ff0055; text-transform: uppercase; font-weight: 600;">← Back to Arena</a>
+            </div>
+            
             <div class="breach-final" id="finalPanel">
                 <div style="color:#00ff88;margin-bottom:10px;font-size:14px;font-weight:600;">✓ SYNTHESIS COMPLETE</div>
+                <div style="color:#00ff88;margin-bottom:8px;font-size:12px;">The breach awaits. Open it with the combined sequence.</div>
                 <input type="text" id="finalCode" class="final-input" placeholder="CONCATENATE_KEYS">
                 <button class="breach-btn" onclick="executeBreach()">EXECUTE</button>
             </div>
@@ -616,6 +621,48 @@ if(isset($_POST['final'])){
 let currentPhase = 1;
 let fragments = { network: false, cookie: false, console: false };
 let hintLevel = 1;
+
+// Load progress from localStorage
+const savedProgress = localStorage.getItem('breach_progress');
+if(savedProgress){
+    const progress = JSON.parse(savedProgress);
+    currentPhase = progress.currentPhase || 1;
+    fragments = progress.fragments || { network: false, cookie: false, console: false };
+    // Restore terminal lines
+    if(progress.terminalLines){
+        const terminal = document.getElementById('terminalBody');
+        progress.terminalLines.forEach(line => {
+            const lineDiv = document.createElement('div');
+            lineDiv.className = 'terminal-line';
+            let className = line.type || 'output';
+            if(line.type === 'cmd') className = 'cmd';
+            lineDiv.innerHTML = `<span class="prompt">root@breach:~$</span> <span class="${className}">${line.text}</span>`;
+            terminal.appendChild(lineDiv);
+        });
+        terminal.scrollTop = terminal.scrollHeight;
+    }
+    // Restore UI state
+    if(currentPhase > 1){
+        for(let i = 1; i < currentPhase; i++){
+            document.getElementById('node' + i).classList.remove('active');
+            document.getElementById('node' + i).classList.add('complete');
+            document.getElementById('status' + i).textContent = '✓';
+            if(i < 3) document.getElementById('conn' + i)?.classList.add('active');
+        }
+        document.getElementById('node' + currentPhase).classList.remove('locked');
+        document.getElementById('node' + currentPhase).classList.add('active');
+        document.getElementById('status' + currentPhase).textContent = '◉';
+        if(currentPhase > 1) updateTaskPanel();
+        updateProgress();
+    }
+    if(currentPhase === 4){
+        document.getElementById('node4').classList.remove('locked');
+        document.getElementById('node4').classList.add('active');
+        document.getElementById('status4').textContent = '◉';
+        document.getElementById('verifyBox').style.display = 'none';
+        document.getElementById('finalPanel').classList.add('show');
+    }
+}
 
 // Hidden functions for console - cryptic names
 const probe_14_7 = function(){
@@ -648,7 +695,7 @@ const invoke_runtime = function(){
     addTerminalLine('Access granted.', 'output');
     addTerminalLine('Runtime key: C0NS_3', 'hint');
     addTerminalLine('Pattern: C0NS_#', 'hint');
-    addTerminalLine('[!] Remember: Combine all 3 keys: N3T_1 + C00K_2 + C0NS_3', 'hint');
+    addTerminalLine('[!] Synthesis: N3T_1 + C00K_2 + C0NS_3 = UNL0CK_2026', 'hint');
     return "Sequence 0x03 complete";
 };
 
@@ -680,6 +727,10 @@ function verifyFragment(){
             
             updateTaskPanel();
             updateProgress();
+            // Save progress (preserve terminalLines)
+            const savedData = localStorage.getItem('breach_progress');
+            const existingData = savedData ? JSON.parse(savedData) : {};
+            localStorage.setItem('breach_progress', JSON.stringify({...existingData, currentPhase, fragments}));
         } else {
             // All fragments complete - show final
             document.getElementById('node4').classList.remove('locked');
@@ -690,6 +741,10 @@ function verifyFragment(){
             addTerminalLine('All sequences authenticated', 'output');
             addTerminalLine('[!] Synthesis: N3T_1 + C00K_2 + C0NS_3', 'hint');
             updateProgress();
+            // Save progress (preserve terminalLines)
+            const savedData2 = localStorage.getItem('breach_progress');
+            const existingData2 = savedData2 ? JSON.parse(savedData2) : {};
+            localStorage.setItem('breach_progress', JSON.stringify({...existingData2, currentPhase, fragments}));
         }
         
         document.getElementById('fragmentInput').value = '';
@@ -702,8 +757,8 @@ function verifyFragment(){
 
 function updateTaskPanel(){
     const tasks = [
-        { name: 'Sequence 0x02', desc: 'Persistence layer detected. Data survives refresh. Inspect storage.' },
-        { name: 'Sequence 0x03', desc: 'Runtime environment ready. Functions await invocation.' }
+        { name: 'Sequence 0x02', desc: 'Persistence layer detected. The application stores cookies that survive refresh.' },
+        { name: 'Sequence 0x03', desc: 'Runtime environment ready. The console holds executable functions. Try invoking the runtime.' }
     ];
     
     document.getElementById('taskName').textContent = tasks[currentPhase - 2].name;
@@ -735,8 +790,20 @@ function executeBreach(){
     .then(data => {
         if(data.status === 'success'){
             addTerminalLine('◉ BREACH SUCCESSFUL ◉', 'output');
-            addTerminalLine('Redirecting to secure area...', 'output');
-            setTimeout(() => window.location.href = 'arena.php', 1500);
+            addTerminalLine('Awarding points...', 'output');
+            
+            // Award points via validator
+            fetch('validate_obfuscated.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: 'status=completed&challenge_id=5'
+            })
+            .then(() => {
+                // Clear localStorage progress
+                localStorage.removeItem('breach_progress');
+                addTerminalLine('Redirecting to secure area...', 'output');
+                setTimeout(() => window.location.href = 'arena.php', 1500);
+            });
         } else {
             addTerminalLine('✗ Invalid breach code', 'error');
         }
@@ -754,6 +821,13 @@ function addTerminalLine(text, type){
     line.innerHTML = `<span class="prompt">root@breach:~$</span> <span class="${className}">${text}</span>`;
     terminal.appendChild(line);
     terminal.scrollTop = terminal.scrollHeight;
+    
+    // Save terminal line to localStorage
+    const savedProgress = localStorage.getItem('breach_progress');
+    const progress = savedProgress ? JSON.parse(savedProgress) : {currentPhase: 1, fragments: {}};
+    if(!progress.terminalLines) progress.terminalLines = [];
+    progress.terminalLines.push({text, type});
+    localStorage.setItem('breach_progress', JSON.stringify(progress));
 }
 
 function showHint(){

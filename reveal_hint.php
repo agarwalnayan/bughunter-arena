@@ -15,9 +15,9 @@ $hint_level = isset($_POST['hint_level']) ? (int)$_POST['hint_level'] : 1;
 
 // Points penalty for using hints
 $penalties = [
-    1 => 10,  // First hint: -10 points
-    2 => 20,  // Second hint: -20 points
-    3 => 30   // Third hint: -30 points
+    1 => 20,  // First hint: -20 points
+    2 => 40,  // Second hint: -40 points
+    3 => 60   // Third hint: -60 points
 ];
 
 $penalty = $penalties[$hint_level] ?? 10;
